@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>School Management System</title>
+
+    <!-- Icon -->
+    <link rel="icon" href="assets/media/sunrise logo.png" type="image/x-icon">
+
+    <!-- Optional external CSS -->
+    <link rel="stylesheet" href="assets/style.css">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+
+            background: linear-gradient(120deg, #fabb33, #1b67ca);
+            color: white;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            border-radius: 20px;
+
+            /* Glass effect */
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        .logo {
+            width: 120px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            opacity: 0.9;
+            margin-bottom: 60px; 
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            background: white;
+            color: #1b67ca;
+            font-weight: bold;
+            cursor: pointer;
+
+            transition: all 0.3s ease;
+            animation: pulse 2s infinite;
+        }
+
+        /* Hover effect */
+        .btn:hover {
+            background: #1b67ca;
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        }
+
+        /* Animations */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img src="assets/media/sunrise logo.png" class="logo">
+
+        <h1>Sunrise International Academy</h1>
+
+        <p>Welcome back, please sign in to continue</p>
+
+        <a href="login/login.html">
+            <button class="btn">Get Started</button>
+        </a>
+
+    </div>
+
+</body>
+</html>

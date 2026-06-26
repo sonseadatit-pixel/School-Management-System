@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="staff_style.css">
+    <link rel="icon" href="../assets/media/sunrise logo.png" type="image/x-icon">
+  </head>
+<body>
+
+<div class="wrapper d-flex">
+    <aside id="sidebar" class="d-flex flex-column">
+    <div class="sidebar-header p-3 border-bottom">
+        <img src="../assets/media/sunrise logo.png" alt="logo" style="width: 50px;">
+        <h6 class="sidebar-text mb-0 fw-bold">School Management</h6>
+        <small class="text-muted sidebar-text">Staff Portal</small>
+    </div>
+
+    <nav class="nav flex-column flex-grow-1 p-2">
+        <a class="nav-link rounded " href="./index.html">
+            <i class="bi bi-house-door"></i> <span class="sidebar-text">Dashboard</span>
+        </a>
+        <a class="nav-link rounded active" href="./enrollment.html">
+            <i class="bi bi-people"></i> <span class="sidebar-text">Enrollment Management</span>
+        </a>
+        <a class="nav-link rounded " href="./students.html">
+            <i class="bi bi-mortarboard"></i> <span class="sidebar-text">Students</span>
+        </a>
+        <a class="nav-link rounded" href="./parents.html">
+            <i class="bi bi-people"></i> <span class="sidebar-text">Parents</span>
+        </a>
+        <a class="nav-link rounded " href="./fee_collection.html">
+            <i class="bi bi-cash-stack"></i> <span class="sidebar-text">Fee Collection</span>
+        </a>
+        <a class="nav-link  rounded " href="announcements.html">
+            <i class="bi bi-megaphone"></i> <span class="sidebar-text">Announcements</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top">
+        <button id="sidebarToggle" class="btn btn-sm w-100 mb-3 ">
+            <i class="bi bi-chevron-left"></i> <span class="sidebar-text">Collapse</span>
+        </button>
+        <div class="d-flex align-items-center">
+            <div class="sidebar-text small">
+                <div class="fw-bold">Admin User</div>
+                <div>admin@school.edu</div>
+            </div>
+        </div>
+    </div>
+    </aside> 
+    <main id="content" class="p-4">
+      
+<div class="container-fluid px-0">
+
+  <!-- HEADER -->
+  <section class="welcome-banner d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <div class="bg-white bg-opacity-25 rounded-circle p-3">
+        <i class="bi bi-journal-text fs-4 text-white"></i>
+      </div>
+      <div>
+        <h1 class="h4 mb-1 text-white">Enrollment Management</h1>
+        <p class="text-white-50 mb-0">Manage all student enrollment applications and records</p>
+      </div>
+    </div>
+    <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#newEnrollmentModal">
+      <i class="bi bi-plus-circle"></i> New Enrollment
+    </button>
+  </section>
+
+  <!-- STATS -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-1"></div>
+    <div class="col-md-2">
+      <div class="card shadow-sm">
+        <div class="card-body text-center">
+          <small>Total Applications</small>
+          <h5 id="statTotal">0</h5>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="card shadow-sm">
+        <div class="card-body text-center text-warning">
+          <small>Pending</small>
+          <h5 id="statPending">0</h5>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="card shadow-sm">
+        <div class="card-body text-center text-success">
+          <small>Approved</small>
+          <h5 id="statApproved">0</h5>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="card shadow-sm">
+        <div class="card-body text-center text-primary">
+          <small>Enrolled</small>
+          <h5 id="statEnrolled">0</h5>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-2">
+      <div class="card shadow-sm">
+        <div class="card-body text-center text-danger">
+          <small>Rejected</small>
+          <h5 id="statRejected">0</h5>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="card shadow-sm">
+    <div class="card-body">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="mb-0">All Enrollment Applications</h5>
+      </div>
+
+      <div class="row g-2 mb-3">
+        <div class="col-md-4">
+          <input type="search" class="form-control" id="enrollmentSearch" placeholder="Search by student name...">
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" id="enrollmentClassFilter">
+            <option value="">All Classes</option>
+          </select>
+        </div>
+        <div class="col-md-3">
+          <select class="form-select" id="enrollmentRoomFilter">
+            <option value="">All Rooms</option>
+          </select>
+        </div>
+        <div class="col-md-2">
+          <select class="form-select" id="enrollmentStatusFilter">
+            <option value="">All Status</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Enrolled">Enrolled</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead class="table-light">
+            <tr>
+              <th>Student</th>
+              <th>Class</th>
+              <th>Subjects</th>
+              <th>Room</th>
+              <th>Date Applied</th>
+              <th>Guardian</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="enrollmentTable">
+            <tr>
+              <td colspan="8" class="text-center text-muted">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="d-flex align-items-center justify-content-between mt-2">
+        <small class="text-muted" id="enrollmentPaginationInfo">0 of 0</small>
+        <div class="btn-group btn-group-sm">
+          <button id="enrollmentPrevPage" class="btn btn-outline-secondary" disabled><i class="bi bi-chevron-left"></i> Back</button>
+          <button id="enrollmentNextPage" class="btn btn-outline-secondary" disabled>Next <i class="bi bi-chevron-right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal fade" id="newEnrollmentModal" tabindex="-1">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="bi bi-person-plus"></i> New Enrollment</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!-- STEP 1: Student Info -->
+        <div class="border-bottom pb-3 mb-3">
+          <h6 class="fw-bold mb-3"><i class="bi bi-person"></i> Student Information</h6>
+          <div class="row g-3">
+            <div class="col-md-5">
+              <input id="studentName" class="form-control" placeholder="Student Full Name" required>
+            </div>
+            <div class="col-md-4">
+              <input id="guardianPhone" class="form-control" placeholder="Guardian Phone" required>
+            </div>
+            <div class="col-md-3">
+              <select id="academicYearId" class="form-select" required>
+                <option value="">Academic Year</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: Class Assignments -->
+        <div class="border-bottom pb-3 mb-3">
+          <h6 class="fw-bold mb-3"><i class="bi bi-book"></i> Class </h6>
+          <div id="classEntries">
+            <!-- first entry rendered by JS on load -->
+          </div>
+          <button class="btn btn-outline-primary btn-sm mt-2" type="button" onclick="addClassEntry()">
+            <i class="bi bi-plus-circle"></i> Add Another Class
+          </button>
+        </div>
+
+        <!-- STEP 3: Payment -->
+        <div>
+          <h6 class="fw-bold mb-3"><i class="bi bi-cash"></i> Payment</h6>
+          <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+              <label class="form-label small">Total Fee</label>
+              <h4 id="totalFeeDisplay" class="mb-0 text-primary">$0.00</h4>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small">Payment Method</label>
+              <select id="paymentMethod" class="form-select">
+                <option value="">— Select —</option>
+                <option>Cash</option>
+                <option>Bank Transfer</option>
+                <option>QR Code</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small">Payment Status</label>
+              <select id="paymentStatus" class="form-select">
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label small">Fee Type</label>
+              <select id="feeTypeId" class="form-select">
+                <option value="">— Select —</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" onclick="submitEnrollment()">
+          <i class="bi bi-check-circle"></i> Submit Enrollment
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
+    </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+<script src="../login/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="staffdsb.js"></script>
+<script src="../assets/sidebar.js"></script>
+</body>
+</html>

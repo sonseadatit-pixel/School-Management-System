@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Admin Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="staff_style.css">
+    <link rel="icon" href="../assets/media/sunrise logo.png" type="image/x-icon">
+  </head>
+<body>
+
+<div class="wrapper d-flex">
+    <aside id="sidebar" class="d-flex flex-column">
+    <div class="sidebar-header p-3 border-bottom">
+        <img src="../assets/media/sunrise logo.png" alt="logo" style="width: 50px;">
+        <h6 class="sidebar-text mb-0 fw-bold">School Management</h6>
+        <small class="text-muted sidebar-text">Staff Portal</small>
+    </div>
+
+    <nav class="nav flex-column flex-grow-1 p-2">
+        <a class="nav-link rounded " href="./index.html">
+            <i class="bi bi-house-door"></i> <span class="sidebar-text">Dashboard</span>
+        </a>
+        <a class="nav-link rounded " href="./enrollment.html">
+            <i class="bi bi-people"></i> <span class="sidebar-text">Enrollment Management</span>
+        </a>
+        <a class="nav-link rounded " href="./students.html">
+            <i class="bi bi-mortarboard"></i> <span class="sidebar-text">Students</span>
+        </a>
+        <a class="nav-link rounded" href="./parents.html">
+            <i class="bi bi-people"></i> <span class="sidebar-text">Parents</span>
+        </a>
+        <a class="nav-link rounded " href="./fee_collection.html">
+            <i class="bi bi-cash-stack"></i> <span class="sidebar-text">Fee Collection</span>
+        </a>
+        <a class="nav-link  rounded active" href="announcements.html">
+            <i class="bi bi-megaphone"></i> <span class="sidebar-text">Announcements</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top">
+        <button id="sidebarToggle" class="btn btn-sm w-100 mb-3 ">
+            <i class="bi bi-chevron-left"></i> <span class="sidebar-text">Collapse</span>
+        </button>
+        <div class="d-flex align-items-center">
+            <div class="bg-secondary text-white rounded-circle p-2 me-2">AD</div>
+            <div class="sidebar-text small">
+                <div class="fw-bold">Admin User</div>
+                <div>admin@school.edu</div>
+            </div>
+        </div>
+    </div>
+</aside>
+<main id="content" class="p-4">
+
+<div class="container-fluid px-0">
+
+  <!-- HEADER -->
+  <section class="welcome-banner d-flex align-items-center justify-content-between mb-4">
+    <div class="d-flex align-items-center gap-3">
+      <div class="bg-white bg-opacity-25 rounded-circle p-3">
+        <i class="bi bi-megaphone fs-4 text-white"></i>
+      </div>
+      <div>
+        <h1 class="h4 mb-1 text-white">Announcements</h1>
+        <p class="text-white-50 mb-0">Create and manage school-wide announcements</p>
+      </div>
+    </div>
+    <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#newAnnouncementModal">
+      <i class="bi bi-plus-circle"></i> New Announcement
+    </button>
+  </section>
+
+  <!-- STATS -->
+  <div class="row g-3 mb-4">
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <small>Total Announcements</small>
+          <h4 id="statTotal">0</h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <small>Published</small>
+          <h4 id="statPublished">0</h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <small>Scheduled</small>
+          <h4 id="statScheduled">0</h4>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <small>Total Views</small>
+          <h4 id="statViews">0</h4>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTERS -->
+  <div class="card shadow-sm mb-4">
+    <div class="card-body">
+      <div class="row g-3">
+        <div class="col-md-8">
+          <input id="searchInput" class="form-control" placeholder="Search by title or content...">
+        </div>
+        <div class="col-md-4">
+          <select id="statusFilter" class="form-select">
+            <option value="All">All Status</option>
+            <option value="Published">Published</option>
+            <option value="Scheduled">Scheduled</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div id="announcementList"></div>
+
+</div>
+
+<!-- NEW ANNOUNCEMENT MODAL -->
+<div class="modal fade" id="newAnnouncementModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">New Announcement</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-12">
+            <input id="annTitle" class="form-control" placeholder="Title" required>
+          </div>
+          <div class="col-12">
+            <textarea id="annMessage" class="form-control" rows="4" placeholder="Message" required></textarea>
+          </div>
+          <div class="col-md-6">
+            <select id="annTarget" class="form-select">
+              <option value="All">All</option>
+              <option value="Student">Students</option>
+              <option value="Parent">Parents</option>
+              <option value="Teacher">Teachers</option>
+            </select>
+          </div>
+            
+                <div class="col-md-6">
+                 <input id="createdByRole"class="form-control" readonly placeholder="Create by : Admin / Staff / Teacher">
+                </div>
+
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+        <button class="btn btn-primary" onclick="createAnnouncement()">Publish</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+<script src="../login/supabase.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="staffdsb.js"></script>
+<script src="../assets/sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="teacherstyle.css">
+    <link rel="icon" href="../assets/media/sunrise logo.png" type="image/x-icon">
+  </head>
+<body>
+
+<div class="wrapper d-flex">
+    <aside id="sidebar" class="d-flex flex-column">
+    <div class="sidebar-header p-3 border-bottom">
+        <img src="../assets/media/sunrise logo.png" alt="logo" style="width: 50px;">
+        <h6 class="sidebar-text mb-0 fw-bold">School Management</h6>
+        <small class="text-muted sidebar-text"> Teacher Portal</small>
+    </div>
+
+    <nav class="nav flex-column flex-grow-1 p-2">
+        <a class="nav-link rounded active" href="./index.html">
+            <i class="bi bi-house-door"></i> <span class="sidebar-text">Dashboard</span>
+        </a>
+        <a class="nav-link rounded" href="./my_class.html">
+            <i class="bi bi-people"></i> <span class="sidebar-text">My Classes</span>
+        </a>
+        <a class="nav-link rounded" href="./attendance.html">
+            <i class="bi bi-calendar-check"></i> <span class="sidebar-text">Attendance</span>
+        </a>
+        <a class="nav-link rounded" href="gradebook.html">
+            <i class="bi bi-journal-text"></i> <span class="sidebar-text">Gradebook</span>
+        </a>
+        <a class="nav-link rounded" href="exam-schedule.html">
+             <i class="bi bi-calendar-event"></i> <span class="sidebar-text">Exam Schedule</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top">
+        <button id="sidebarToggle" class="btn btn-sm w-100 mb-3">
+            <i class="bi bi-chevron-left"></i> <span class="sidebar-text">Collapse</span>
+        </button>
+        <div class="d-flex align-items-center">
+            <div class="bg-secondary text-white rounded-circle p-2 me-2" id="avatarInitial">T</div>
+            <div class="sidebar-text small">
+                <div class="fw-bold" id="sidebarName">Teacher</div>
+                <div id="sidebarEmail">teacher@school.edu</div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<main id="content">
+<div class="container-fluid p-4">
+
+    <!-- GREETING -->
+    <section class="welcome-banner d-flex align-items-center justify-content-between mb-4">
+        <div>
+            <h1 class="h4 mb-1 text-white" id="greeting">Welcome back, Teacher!</h1>
+            <p class="text-white-50 mb-0" id="todayInfo"></p>
+        </div>
+        <span class="badge bg-white text-dark px-3 py-2 rounded-pill">
+            <i class="bi bi-mortarboard-fill me-1"></i> Teacher
+        </span>
+    </section>
+
+    <!-- STAT CARDS -->
+    <div class="row g-3 mb-4">
+        <div class="col-md-3">
+            <div class="teacher-stat-card blue">
+                <div class="stat-icon"><i class="bi bi-book"></i></div>
+                <div>
+                    <h4 id="statClasses">0</h4>
+                    <small>Classes Today</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="teacher-stat-card green">
+                <div class="stat-icon"><i class="bi bi-people"></i></div>
+                <div>
+                    <h4 id="statStudents">0</h4>
+                    <small>My Students</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="teacher-stat-card purple">
+                <div class="stat-icon"><i class="bi bi-calendar-check"></i></div>
+                <div>
+                    <h4 id="statAttendance">0%</h4>
+                    <small>Avg Attendance</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="teacher-stat-card orange">
+                <div class="stat-icon"><i class="bi bi-trophy"></i></div>
+                <div>
+                    <h4 id="statGrade">—</h4>
+                    <small>Avg Class Grade</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+
+        <!-- TODAY'S SCHEDULE -->
+        <div class="col-md-7">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-clock me-2 text-primary"></i>Today's Schedule</h5>
+                        <a href="./my_class.html" class="btn btn-sm btn-outline-secondary">View All Classes</a>
+                    </div>
+                    <div id="todayClasses">
+                        <div class="text-center text-muted py-5">
+                            <i class="bi bi-calendar3 display-6 d-block mb-3 opacity-50"></i>
+                            <p class="mb-0">No classes scheduled for today.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <div class="col-md-5">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3"><i class="bi bi-lightning me-2 text-warning"></i>Quick Actions</h5>
+                    <div class="d-grid gap-2">
+                        <a href="./my_class.html" class="btn btn-info text-start py-3 text-white">
+                            <i class="bi bi-people me-2"></i> View My Classes
+                            <small class="d-block text-white-50 mt-1">Browse students, overview, and class stats</small>
+                        </a>
+                        <a href="./attendance.html" class="btn btn-primary text-start py-3">
+                            <i class="bi bi-calendar-check me-2"></i> Mark Attendance
+                            <small class="d-block text-white-50 mt-1">Record today's attendance for your classes</small>
+                        </a>
+                        <a href="./gradebook.html" class="btn btn-success text-start py-3">
+                            <i class="bi bi-journal-text me-2"></i> Enter Grades
+                            <small class="d-block text-white-50 mt-1">Input midterm and final examination scores</small>
+                        </a>
+                        
+                        <a href="./exam-schedule.html" class="btn btn-secondary text-start py-3">
+                            <i class="bi bi-clock me-2"></i> Exam Schedule
+                            <small class="d-block text-white-50 mt-1">View upcoming examinations and events</small>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- RECENT GRADES -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-award me-2 text-success"></i>Recent Grades Entered</h5>
+                        <a href="./gradebook.html" class="btn btn-sm btn-outline-secondary">View All</a>
+                    </div>
+                    <div id="recentGrades">
+                        <div class="text-center text-muted py-4">
+                            <i class="bi bi-pencil-square display-6 d-block mb-3 opacity-50"></i>
+                            <p class="mb-0">No grades have been entered yet.</p>
+                            <small>Go to Gradebook to input student scores.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AT RISK STUDENTS -->
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h5 class="fw-bold mb-0"><i class="bi bi-exclamation-triangle me-2 text-danger"></i>Students Needing Attention</h5>
+                        <a href="./my_class.html" class="btn btn-sm btn-outline-secondary">View All</a>
+                    </div>
+                    <div id="atRiskStudents">
+                        <div class="text-center text-muted py-4">
+                            <i class="bi bi-emoji-smile display-6 d-block mb-3 opacity-50"></i>
+                            <p class="mb-0">No students need attention right now.</p>
+                            <small>Low attendance or failing grades will appear here.</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+<script src="../login/supabase.js"></script>
+<script src="teacherdsb.js"></script>
+<script src="../assets/sidebar.js"></script>
+</body>
+</html>

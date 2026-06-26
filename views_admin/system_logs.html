@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Logs - School Admin</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="admin_style.css">
+    <link rel="icon" href="../assets/media/sunrise logo.png" type="image/x-icon">
+  </head>
+<body>
+
+<div class="wrapper d-flex">
+    <aside id="sidebar" class="d-flex flex-column">
+    <div class="sidebar-header p-3 border-bottom">
+        <img src="../assets/media/sunrise logo.png" alt="logo" style="width: 50px;">
+        <h6 class="sidebar-text mb-0 fw-bold">School Management</h6>
+        <small class="text-muted sidebar-text">Admin Portal</small>
+    </div>
+
+    <nav class="nav flex-column flex-grow-1 p-2">
+        <a class="nav-link rounded" href="./index.html">
+            <i class="bi bi-house-door"></i> <span class="sidebar-text">Dashboard</span>
+        </a>
+        <a class="nav-link rounded" href="./user_management.html">
+            <i class="bi bi-people"></i> <span class="sidebar-text">User Management</span>
+        </a>
+        <a class="nav-link rounded" href="./students.html">
+            <i class="bi bi-mortarboard"></i> <span class="sidebar-text">Students</span>
+        </a>
+        <a class="nav-link rounded" href="./parents.html">
+            <i class="bi bi-people "></i> <span class="sidebar-text">Parents</span>
+        </a>
+        <a class="nav-link rounded" href="./academic_setting.html">
+            <i class="bi bi-gear"></i> <span class="sidebar-text">Academic Settings</span>
+        </a>
+        <a class="nav-link rounded" href="financial_reports.html">
+            <i class="bi bi-cash-stack"></i> <span class="sidebar-text">Financial Reports</span>
+        </a>
+        <a class="nav-link rounded" href="attendance.html">
+            <i class="bi bi-calendar-check"></i> <span class="sidebar-text">Attendance</span>
+        </a>
+        <a class="nav-link rounded" href="exam_management.html">
+            <i class="bi bi-journal-text"></i> <span class="sidebar-text">Exam Management</span>
+        </a>
+        <a class="nav-link rounded" href="announcemnts.html">
+            <i class="bi bi-megaphone"></i> <span class="sidebar-text">Announcements</span>
+        </a>
+        <a class="nav-link rounded active" href="system_logs.html">
+            <i class="bi bi-file-earmark-text"></i> <span class="sidebar-text">System Logs</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top">
+        <button id="sidebarToggle" class="btn btn-sm w-100 mb-3">
+            <i class="bi bi-chevron-left"></i> <span class="sidebar-text">Collapse</span>
+        </button>
+        <div class="d-flex align-items-center">
+            <div class="bg-secondary text-white rounded-circle p-2 me-2">AD</div>
+            <div class="sidebar-text small">
+                <div class="fw-bold">Admin User</div>
+                <div>admin@school.edu</div>
+            </div>
+        </div>
+    </div>
+</aside>
+
+<main id="content" class="p-4">
+    <section class="welcome-banner d-flex align-items-center justify-content-between mb-4">
+        <div class="d-flex align-items-center gap-3">
+            <div class="bg-white bg-opacity-25 rounded-circle p-3">
+                <i class="bi bi-file-earmark-text fs-4 text-white"></i>
+            </div>
+            <div>
+                <h1 class="h4 mb-1 text-white">System Logs</h1>
+                <p class="text-white-50 mb-0">View and manage system activity logs</p>
+            </div>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <button id="btn-refresh" class="btn btn-light d-flex align-items-center gap-2">
+                <i class="bi bi-arrow-clockwise"></i> Refresh
+            </button>
+            <button id="btn-clear-all" class="btn btn-light d-flex align-items-center gap-2">
+                <i class="bi bi-trash"></i> Clear All
+            </button>
+        </div>
+    </section>
+
+        <div class="row g-3 mb-4" id="stats-container">
+            <div class="col-6 col-md-3">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <small class="text-muted text-uppercase fw-semibold">Total</small>
+                        <h3 class="mb-0" id="stat-total">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <small class="text-muted text-uppercase fw-semibold">Info</small>
+                        <h3 class="mb-0 text-secondary" id="stat-info">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <small class="text-muted text-uppercase fw-semibold">Warnings</small>
+                        <h3 class="mb-0 text-warning" id="stat-warning">0</h3>
+                    </div>
+                </div>
+            </div>
+            <div class="col-6 col-md-3">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <small class="text-muted text-uppercase fw-semibold">Errors</small>
+                        <h3 class="mb-0 text-danger" id="stat-error">0</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="d-flex flex-column flex-md-row align-items-start align-items-md-center justify-content-between gap-3 mb-4">
+                <div>
+                    <h2 class="h5 mb-1">Activity Log</h2>
+                    <p class="text-muted mb-0">Chronological record of system events and user actions.</p>
+                </div>
+                <div id="log-count" class="text-muted">0 logs</div>
+            </div>
+
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <input id="search-input" type="text" class="form-control" placeholder="Search by email or action...">
+                </div>
+                <div class="col-md-3">
+                    <select id="filter-severity" class="form-select">
+                        <option value="all">All Severities</option>
+                        <option value="Info">Info</option>
+                        <option value="Warning">Warning</option>
+                        <option value="Error">Error</option>
+                    </select>
+                </div>
+                <div class="col-md-3">
+                    <select id="filter-category" class="form-select">
+                        <option value="all">All Categories</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <select id="filter-limit" class="form-select">
+                        <option value="25">25 per page</option>
+                        <option value="50" selected>50 per page</option>
+                        <option value="100">100 per page</option>
+                        <option value="200">200 per page</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width:160px">Timestamp</th>
+                            <th style="width:90px">Severity</th>
+                            <th style="width:200px">User</th>
+                            <th>Action</th>
+                            <th style="width:130px">Category</th>
+                            <th class="text-center" style="width:60px"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="system-logs-table-body"></tbody>
+                </table>
+            </div>
+
+            <div id="empty-state" class="text-center py-5 text-muted d-none">
+                <div class="mb-3">
+                    <i class="bi bi-file-earmark-text display-4"></i>
+                </div>
+                <p class="mb-0">No log entries found</p>
+                <p class="small">Try adjusting your filters.</p>
+            </div>
+
+            <div class="d-flex align-items-center justify-content-between mt-4">
+                <small class="text-muted" id="pagination-info">Page 1</small>
+                <div class="d-flex gap-2">
+                    <button id="btn-prev" class="btn btn-outline-secondary btn-sm" disabled>
+                        <i class="bi bi-chevron-left"></i> Previous
+                    </button>
+                    <button id="btn-next" class="btn btn-outline-secondary btn-sm">
+                        Next <i class="bi bi-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="../login/supabase.js"></script>
+<script src="admindsb.js"></script>
+<script src="../assets/sidebar.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Student Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="studentstyle.css">
+    <link rel="icon" href="../assets/media/sunrise logo.png" type="image/x-icon">
+  </head>
+<body>
+
+<div class="wrapper d-flex">
+    <aside id="sidebar" class="d-flex flex-column">
+    <div class="sidebar-header p-3 border-bottom">
+        <img src="../assets/media/sunrise logo.png" alt="logo" style="width: 50px;">
+        <h6 class="sidebar-text mb-0 fw-bold">School Management</h6>
+        <small class="text-muted sidebar-text"> Student Portal</small>
+    </div>
+
+    <nav class="nav flex-column flex-grow-1 p-2">
+        <a class="nav-link rounded  active" href="./index.html">
+            <i class="bi bi-house-door"></i> <span class="sidebar-text">Dashboard</span>
+        </a>
+        <a class="nav-link rounded " href="./my_scheduled.html">
+            <i class="bi bi-people"></i> <span class="sidebar-text">My Schedule</span>
+        </a>
+        <a class="nav-link rounded " href="./gradebook.html">
+            <i class="bi bi-gear"></i> <span class="sidebar-text">Grades</span>
+        </a>
+        <a class="nav-link  rounded " href="attendance.html">
+            <i class="bi bi-calendar-check"></i> <span class="sidebar-text">Attendance Overview</span>
+        </a>
+        <a class="nav-link  rounded " href="announcements.html">
+            <i class="bi bi-megaphone"></i> <span class="sidebar-text">Announcements</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-footer p-3 border-top">
+        <button id="sidebarToggle" class="btn btn-sm w-100 mb-3 ">
+            <i class="bi bi-chevron-left"></i> <span class="sidebar-text">Collapse</span>
+        </button>
+        <div class="d-flex align-items-center">
+            <div class="sidebar-text small text-muted">Loading...</div>
+        </div>
+    </div>
+</aside>
+
+<main id="content">
+  <div class="container-fluid p-4 student-dashboard">
+
+    <!-- WELCOME -->
+    <section class="welcome-banner  d-flex align-items-center justify-content-between mb-4">
+      <div>
+        <h1 class="h4 mb-1 text-white" id="greeting">Welcome back!</h1>
+        <p class="text-white-50 mb-0" id="studentInfo">You have classes today.</p>
+      </div>
+      <span class="badge bg-white text-dark px-3 py-2 rounded-pill">
+        <i class="bi bi-mortarboard-fill me-1"></i> Student
+      </span>
+    </section>
+
+    <!-- STATS -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-3">
+        <div class="stat-card">
+          <i class="bi bi-book"></i>
+          <div>
+            <h5 id="statClasses">0</h5>
+            <small>Classes Today</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="stat-card">
+          <i class="bi bi-check-circle"></i>
+          <div>
+            <h5 id="statAttendance">0%</h5>
+            <small>Attendance Rate</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="stat-card">
+          <i class="bi bi-award"></i>
+          <div>
+            <h5 id="statGPA">0.0</h5>
+            <small>Current GPA</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-3">
+        <div class="stat-card">
+          <i class="bi bi-bookmark"></i>
+          <div>
+            <h5 id="statSubjects">0</h5>
+            <small>Subjects</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MIDDLE -->
+    <div class="row g-4 mb-4">
+
+      <!-- ACADEMIC STANDI NG -->
+      <div class="col-md-6">
+        <div class="card p-3 rounded-4">
+          <h6 class="mb-3">Academic Standing</h6>
+          <div id="academicStanding">
+            <div class="text-muted text-center py-3">Loading...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- NEXT EXAM -->
+      <div class="col-md-6 rounded-4">
+        <div class="card p-3 exam-countdown rounded-4">
+          <h6>Next Exam</h6>
+          <h5 id="examTitle">Mathematics Final</h5>
+          <div class="countdown" id="countdownTimer">00 : 00 : 00 : 00</div>
+          <small id="examDate">June 20 · Hall A</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- WEEKLY SCHEDULE -->
+    <div class="card p-3">
+      <h6 class="mb-3">Weekly Class Schedule</h6>
+      <div id="weeklySchedule">
+        <div class="text-muted text-center py-2">Loading...</div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js/dist/umd/supabase.min.js"></script>
+<script src="../login/supabase.js"></script>
+<script src="studentdsb.js"></script>
+<script src="../assets/sidebar.js"></script>
+</body>
+</html>

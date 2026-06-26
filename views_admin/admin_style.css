@@ -1,0 +1,285 @@
+
+ 
+ .flex-1 { flex: 1 1 0%; }
+.bg-slate-100 { background-color: #f1f5f9; }
+.bg-slate-50  { background-color: #f8fafc; }
+
+
+
+/* ---------- stat cards ---------- */
+.card.shadow-sm {
+    border-radius: 16px;
+    transition: transform 0.2s ease, box-shadow 0.25s ease;
+    border: 1px solid rgba(0,0,0,0.04) !important;
+}
+
+.card.shadow-sm:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08) !important;
+}
+
+.card.shadow-sm .card-body h3,
+.card.shadow-sm .card-body .h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+
+.card.shadow-sm .card-body small {
+    font-size: 0.7rem;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- section card (the main table container) ---------- */
+section.card.shadow-sm {
+    border-radius: 20px;
+    overflow: hidden;
+    border: none !important;
+}
+
+section.card.shadow-sm .card-body {
+    padding: 1.75rem;
+}
+
+/* ---------- tables ---------- */
+.table {
+    font-size: 0.875rem;
+}
+
+.table thead th {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 700;
+    color: #64748b;
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    border-bottom-width: 2px;
+}
+
+.table tbody tr {
+    transition: background-color 0.15s;
+}
+
+.table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.table tbody td {
+    padding-top: 0.8rem;
+    padding-bottom: 0.8rem;
+    vertical-align: middle;
+}
+
+/* ---------- badges ---------- */
+.badge {
+    font-weight: 600;
+    font-size: 0.7rem;
+    padding: 0.3em 0.7em;
+    border-radius: 100px;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+    border-radius: 10px;
+    transition: all 0.2s ease;
+    font-weight: 500;
+}
+
+.btn-dark {
+    background: #1e293b;
+    border-color: #1e293b;
+}
+
+.btn-dark:hover {
+    background: #0f172a;
+    border-color: #0f172a;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(15,23,42,0.25);
+}
+
+.btn-outline-secondary {
+    border-color: #e2e8f0;
+    color: #475569;
+}
+
+.btn-outline-secondary:hover {
+    background: #6c757d;
+    border-color: #cbd5e1;
+    color: #1e293b;
+}
+
+.btn-sm {
+    border-radius: 8px;
+}
+
+/* ---------- form controls ---------- */
+.form-control,
+.form-select {
+    border-radius: 10px;
+    border-color: #e2e8f0;
+    font-size: 0.875rem;
+    padding: 0.55rem 0.85rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: #1e293b;
+    box-shadow: 0 0 0 3px rgba(30,41,59,0.1);
+}
+a
+/* ---------- modals ---------- */
+.modal-content {
+    border-radius: 20px;
+    border: none;
+}
+
+.modal-header {
+    border-bottom-color: #f1f5f9;
+    padding: 1.25rem 1.75rem 0.75rem;
+}
+
+.modal-body {
+    padding: 1.25rem 1.75rem;
+}
+
+.modal-footer {
+    border-top-color: #f1f5f9;
+    padding: 0.75rem 1.75rem 1.25rem;
+}
+
+.modal .form-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #475569;
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+/* ---------- class management section color accents ---------- */
+#classes .table thead th {
+    background: linear-gradient(135deg, #1e293b, #334155);
+    color: #fff;
+    padding: 12px 16px;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+#classes .table tbody tr:first-child td {
+    padding-top: 14px;
+}
+
+#classes .table td {
+    font-size: 0.85rem;
+}
+
+#addClassBtn {
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    border: none;
+    box-shadow: 0 4px 12px rgba(13,148,136,0.3);
+    transition: all 0.3s ease;
+}
+
+#addClassBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(13,148,136,0.4);
+}
+
+#classes h5 {
+    color: #0f766e;
+    font-weight: 700;
+}
+
+.tab-btn.active[data-tab="classes"] {
+    color: #000000 !important;
+     border-bottom-color: #0d9488 !important;
+    background:#3d7aff ;
+}
+.tab-btn.active[data-tab="subjects"] {
+    color: #000000 !important;
+    border-bottom-color: #0d9488 !important;
+}
+.tab-btn.active[data-tab="year"] {
+    color: #000000 !important;
+    border-bottom-color: #0d9488 !important;
+}
+.tab-btn.active[data-tab="grading"] {
+    color: #000000 !important;
+    border-bottom-color: #0d9488 !important;
+}
+
+/* ---------- teacher select specialization badge ---------- */
+#classTeacherSelect option {
+    padding: 6px 10px;
+}
+
+/* ---------- section column styling ---------- */
+#classes .table td:nth-child(6) {
+    color: #0f766e;
+    font-weight: 500;
+}
+
+/* ---------- status pill buttons (exam mgmt) ---------- */
+.status-pill {
+    border-radius: 100px !important;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 1rem;
+}
+
+/* ---------- pagination ---------- */
+#btn-prev:disabled,
+#btn-next:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ---------- empty states ---------- */
+#empty-state .bi {
+    opacity: 0.5;
+}
+
+/* ---------- action buttons in tables ---------- */
+.table .btn-outline-danger.border-0:hover,
+.table .btn-outline-secondary.border-0:hover {
+    background: #fee2e2;
+    color: #dc2626 !important;
+}
+
+.table .btn-outline-secondary.border-0:hover {
+    background: #dbeafe;
+    color: #2563eb !important;
+}
+
+/* ---------- responsive tweaks ---------- */
+@media (max-width: 767.98px) {
+    .table-responsive {
+        border-radius: 12px;
+    }
+}
+
+/* ---------- smooth scroll ---------- */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ---------- nice scrollbar ---------- */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+}

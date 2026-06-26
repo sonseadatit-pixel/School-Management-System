@@ -1,0 +1,417 @@
+/* =========================
+   TEACHER DASHBOARD
+========================= */
+
+.teacher-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px 24px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.04);
+  border-left: 4px solid #ddd;
+  transition: transform 0.2s ease, box-shadow 0.25s ease;
+  height: 100%;
+}
+
+.teacher-stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+}
+
+.teacher-stat-card.blue { border-left-color: #0d6efd; }
+.teacher-stat-card.green { border-left-color: #198754; }
+.teacher-stat-card.purple { border-left-color: #6f42c1; }
+.teacher-stat-card.orange { border-left-color: #fd7e14; }
+
+.teacher-stat-card .stat-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.teacher-stat-card.blue .stat-icon { background: #e7f0ff; color: #0d6efd; }
+.teacher-stat-card.green .stat-icon { background: #d1e7dd; color: #198754; }
+.teacher-stat-card.purple .stat-icon { background: #e2d9f3; color: #6f42c1; }
+.teacher-stat-card.orange .stat-icon { background: #fff3cd; color: #fd7e14; }
+
+.teacher-stat-card h4 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.6rem;
+}
+
+.teacher-stat-card.blue h4 { color: #0d6efd; }
+.teacher-stat-card.green h4 { color: #198754; }
+.teacher-stat-card.purple h4 { color: #6f42c1; }
+.teacher-stat-card.orange h4 { color: #fd7e14; }
+
+.teacher-stat-card small {
+  font-size: 0.75rem;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Today's class schedule item */
+.schedule-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #f8f9fa;
+  margin-bottom: 8px;
+  transition: background 0.2s;
+}
+
+.schedule-item:hover {
+  background: #e7f0ff;
+}
+
+.schedule-item .time-badge {
+  min-width: 65px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #0d6efd;
+  background: #e7f0ff;
+  padding: 4px 10px;
+  border-radius: 20px;
+  text-align: center;
+}
+
+.schedule-item .subject-name {
+  font-weight: 600;
+  flex: 1;
+}
+
+.schedule-item .class-name {
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+/* Quick action buttons */
+.d-grid .btn {
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.d-grid .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* At risk student item */
+.risk-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff3cd;
+  margin-bottom: 6px;
+}
+
+.risk-item.danger {
+  background: #f8d7da;
+}
+
+.risk-item .risk-name {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.risk-item .risk-badge {
+  font-size: 0.7rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+/* My class */
+ 
+#classList .list-group-item {
+  border-radius: 10px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#classList .list-group-item:hover {
+  background-color: #f0f6ff;
+}
+
+#classList .list-group-item.active {
+  background-color: #e7f0ff;
+  border-color: #0d6efd;
+  color: #0d6efd;
+}
+
+/* Class header */
+#classHeader {
+  background: #f8f9fa;
+  padding: 15px 20px;
+  border-radius: 12px;
+}
+
+/* Tabs */
+.nav-tabs .nav-link {
+  font-weight: 500;
+  color: #6c757d;
+}
+
+.nav-tabs .nav-link.active {
+  color: #0d6efd;
+  background-color: #ffffff;
+  border-bottom: 3px solid #0d6efd;
+}
+
+/* Overview cards */
+#overviewTab .card {
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+/* Students table */
+#studentsTab table {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+#studentsTab th {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: #6c757d;
+}
+
+#studentsTab td {
+  vertical-align: middle;
+}
+
+/* At risk */
+.text-danger {
+  font-weight: 600;
+}
+
+/* Badges */
+.badge {
+  padding: 6px 10px;
+  border-radius: 20px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  #classHeader {
+    margin-bottom: 15px;
+  }
+}
+
+/* Attendance page */
+/* =========================
+   ATTENDANCE PAGE
+========================= */
+
+.attendance-toolbar {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.date-strip .date-btn {
+  background: #e9f2ff;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+}
+
+.date-strip .date-btn.active {
+  background: #0d6efd;
+  color: white;
+}
+
+.attendance-summary {
+  display: flex;
+  gap: 20px;
+  font-size: 0.9rem;
+}
+
+.attendance-summary .present { color: #198754; }
+.attendance-summary .absent { color: #dc3545; }
+.attendance-summary .late { color: #fd7e14; }
+.attendance-summary .excused { color: #6f42c1; }
+
+.attendance-list {
+  margin-top: 15px;
+}
+
+.attendance-row {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.student-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+}
+
+.attendance-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.status-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  font-size: 0.75rem;
+  background: #f1f3f5;
+  cursor: pointer;
+}
+/* Calendar + Time */
+.time-chip {
+  padding: 8px 14px;
+  border-radius: 20px;
+  background: #e9f2ff;
+  color: #0d6efd;
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.attendance-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.status-btn.present.active { background: #d1e7dd; color: #0f5132; }
+.status-btn.absent.active { background: #f8d7da; color: #842029; }
+.status-btn.late.active { background: #fff3cd; color: #664d03; }
+.status-btn.excused.active { background: #e2d9f3; color: #4b2ea3; }
+
+/* =========================
+   GRADEBOOK
+========================= */
+
+.gradebook-table th {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  color: #6c757d;
+}
+
+.gradebook-table td {
+  vertical-align: middle;
+}
+
+.grade-input {
+  max-width: 80px;
+}
+
+.final-grade {
+  font-weight: 600;
+  color: #0d6efd;
+}
+
+.student-name {
+  font-weight: 500;
+}
+/* =========================
+   EXAM SCHEDULE
+========================= */
+
+.exam-page {
+  background: #f8f9fb;
+}
+
+.calendar-box {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.calendar-day {
+  text-align: center;
+  font-weight: 600;
+  color: #6c757d;
+}
+
+.calendar-dates {
+  display: contents;
+}
+
+.calendar-cell {
+  text-align: center;
+  padding: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.calendar-cell.today {
+  background: #0d6efd;
+  color: white;
+}
+
+.calendar-cell.empty {
+  background: transparent;
+}
+
+.exam-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 15px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+}
+
+.exam-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.exam-meta {
+  display: flex;
+  gap: 15px;
+  font-size: 0.85rem;
+  color: #6c757d;
+  margin-bottom: 8px;
+}
+
+.exam-note {
+  font-size: 0.85rem;
+  color: #dc3545;
+  background: #fdecea;
+  padding: 8px 10px;
+  border-radius: 8px;
+}

@@ -1,0 +1,542 @@
+/* ====== Parent Dashboard Styles ====== */
+
+/* Dashboard Header */
+.dashboard-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Dashboard Content */
+.dashboard-content {
+    background-color: #f8f9fc;
+    min-height: calc(100vh - 60px);
+}
+
+/* Greeting */
+.greeting-section h3 {
+    color: #1a1a2e;
+}
+
+/* Stat Cards */
+.stat-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08) !important;
+}
+
+.stat-icon {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+/* Child Cards (Dashboard) */
+.child-card {
+    border-radius: 12px;
+    transition: box-shadow 0.2s ease;
+}
+
+.child-card:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+}
+
+.child-avatar {
+    font-size: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* Attendance & Grades Boxes */
+.attendance-box,
+.grades-box {
+    border-radius: 10px;
+}
+
+/* Status Dot */
+.status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+/* Grade Letter */
+.grade-letter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background-color: #e8eaf6;
+    color: #3949ab;
+    font-size: 0.75rem;
+}
+
+/* Progress Bars */
+.progress {
+    border-radius: 10px;
+    background-color: #e9ecef;
+}
+
+.progress-bar {
+    border-radius: 10px;
+}
+
+/* Fee Badge Styles */
+.badge.bg-success-subtle {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+}
+
+.badge.bg-danger-subtle {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+}
+
+/* Responsive (Dashboard) */
+@media (max-width: 768px) {
+    .dashboard-content {
+        padding: 1rem !important;
+    }
+
+    .stat-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .greeting-section h3 {
+        font-size: 1.3rem;
+    }
+}
+
+/* ============================================================ */
+/* ====== Children List Page Styles ====== */
+/* ============================================================ */
+
+/* Children List Content Area */
+.children-list-content {
+    background-color: #f8f9fc;
+    min-height: calc(100vh - 60px);
+}
+
+/* Children List Card */
+.children-list-card {
+    border-radius: 14px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+    border-left: 4px solid #4F46E5;
+}
+
+.children-list-card:hover {
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1) !important;
+    transform: translateY(-2px);
+}
+
+/* Larger avatar for children list */
+.child-avatar-lg {
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* Metric Cards */
+.metric-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+}
+
+.metric-card h4 {
+    font-size: 1.5rem;
+}
+
+/* Contact Info Box */
+.contact-info-box {
+    border-color: #e9ecef !important;
+    background-color: #fafbfc;
+    border-radius: 10px;
+}
+
+.contact-info-box i {
+    font-size: 1rem;
+    width: 20px;
+}
+
+/* Responsive (Children List) */
+@media (max-width: 768px) {
+    .children-list-content {
+        padding: 1rem !important;
+    }
+
+    .children-list-card {
+        border-left-width: 3px;
+    }
+
+    .metric-card h4 {
+        font-size: 1.2rem;
+    }
+
+    .child-avatar-lg {
+        width: 45px !important;
+        height: 45px !important;
+    }
+}
+
+/* ============================================================ */
+/* ====== Attendance Page Styles ====== */
+/* ============================================================ */
+
+/* Attendance Page Content */
+.attendance-page-content {
+    background-color: #f8f9fc;
+    min-height: calc(100vh - 60px);
+}
+
+/* Attendance Card */
+.attendance-card {
+    border-radius: 14px;
+    transition: box-shadow 0.2s ease;
+}
+
+.attendance-card:hover {
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Attendance Stat Cards */
+.attendance-stat-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.attendance-stat-card:hover {
+    transform: translateY(-2px);
+}
+
+.attendance-stat-card h3 {
+    font-size: 1.8rem;
+}
+
+.stat-present {
+    background-color: #d1fae5;
+}
+
+.stat-absent {
+    background-color: #fee2e2;
+}
+
+.stat-late {
+    background-color: #fef3c7;
+}
+
+/* Monthly Trend */
+.monthly-trend {
+    padding-top: 0.5rem;
+}
+
+.trend-month-label {
+    width: 70px;
+    flex-shrink: 0;
+    color: #6b7280;
+}
+
+.trend-progress-bar {
+    height: 10px;
+    background-color: #e5e7eb;
+    position: relative;
+    overflow: hidden;
+}
+
+.trend-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #3b82f6, #2563eb);
+    transition: width 0.6s ease;
+}
+
+.trend-days-label {
+    width: 80px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+/* Responsive (Attendance) */
+@media (max-width: 768px) {
+    .attendance-page-content {
+        padding: 1rem !important;
+    }
+
+    .attendance-stat-card h3 {
+        font-size: 1.4rem;
+    }
+
+    .trend-month-label {
+        width: 55px;
+        font-size: 0.75rem;
+    }
+
+    .trend-days-label {
+        width: 65px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ============================================================ */
+/* ====== Report Card Page Styles ====== */
+/* ============================================================ */
+
+/* Report Card Page Content */
+.report-card-page-content {
+    background-color: #f8f9fc;
+    min-height: calc(100vh - 60px);
+}
+
+/* Report Card Item */
+.report-card-item {
+    border-radius: 14px;
+    transition: box-shadow 0.2s ease;
+}
+
+.report-card-item:hover {
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Report Metric Cards */
+.report-metric-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+}
+
+.report-metric-card:hover {
+    transform: translateY(-2px);
+}
+
+.report-metric-card h4 {
+    font-size: 1.5rem;
+}
+
+/* Report Table */
+.report-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.report-table thead th {
+    border-bottom: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.report-table tbody tr {
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.report-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.report-table tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+}
+
+/* Grade Badges */
+.grade-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.grade-badge-green {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.grade-badge-blue {
+    background-color: #dbeafe;
+    color: #1e40af;
+}
+
+.grade-badge-yellow {
+    background-color: #fef3c7;
+    color: #92400e;
+}
+
+.grade-badge-orange {
+    background-color: #ffedd5;
+    color: #9a3412;
+}
+
+.grade-badge-red {
+    background-color: #fee2e2;
+    color: #991b1b;
+}
+
+/* Teacher Comment Box */
+.teacher-comment-box {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+}
+
+.teacher-comment-box h6 {
+    color: #1e40af;
+}
+
+.teacher-comment-box p {
+    color: #374151;
+    line-height: 1.6;
+}
+
+/* Responsive (Report Card) */
+@media (max-width: 768px) {
+    .report-card-page-content {
+        padding: 1rem !important;
+    }
+
+    .report-metric-card h4 {
+        font-size: 1.2rem;
+    }
+
+    .report-table thead th,
+    .report-table tbody td {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    .grade-badge {
+        width: 28px;
+        height: 28px;
+        font-size: 0.7rem;
+    }
+}
+
+/* ============================================================ */
+/* ====== Fee Payments Page Styles ====== */
+/* ============================================================ */
+
+/* Fee Page Content */
+.fee-page-content {
+    background-color: #f8f9fc;
+    min-height: calc(100vh - 60px);
+}
+
+/* Outstanding Balance Alert */
+.outstanding-alert {
+    background-color: #fffbeb;
+    border: 1px solid #f59e0b;
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+}
+
+.alert-icon-circle {
+    width: 40px;
+    height: 40px;
+    background-color: #f59e0b;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1rem;
+    flex-shrink: 0;
+}
+
+/* Fee Card */
+.fee-card {
+    border-radius: 14px;
+    transition: box-shadow 0.2s ease;
+}
+
+.fee-card:hover {
+    box-shadow: 0 6px 25px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Fee Table */
+.fee-table {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.fee-table thead th {
+    border-bottom: 2px solid #e9ecef;
+    padding: 0.75rem 1rem;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    background-color: #fafbfc;
+}
+
+.fee-table tbody tr {
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.fee-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.fee-table tbody td {
+    padding: 0.85rem 1rem;
+    vertical-align: middle;
+}
+
+/* Fee Status Badges */
+.fee-status-paid {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+    font-weight: 500;
+}
+
+.fee-status-overdue {
+    background-color: #fee2e2 !important;
+    color: #991b1b !important;
+    font-weight: 500;
+}
+
+.fee-status-upcoming {
+    background-color: #fef3c7 !important;
+    color: #92400e !important;
+    font-weight: 500;
+}
+
+/* All Paid Badge */
+.fee-badge-allpaid {
+    background-color: #d1fae5 !important;
+    color: #065f46 !important;
+    font-weight: 600;
+}
+
+/* Responsive (Fee Payments) */
+@media (max-width: 768px) {
+    .fee-page-content {
+        padding: 1rem !important;
+    }
+
+    .outstanding-alert {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .fee-table thead th,
+    .fee-table tbody td {
+        padding: 0.6rem 0.5rem;
+        font-size: 0.8rem;
+    }
+}
