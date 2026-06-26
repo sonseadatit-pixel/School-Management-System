@@ -1,6 +1,4 @@
-//=========//
-// do not delete this the  //
-
+ 
 const role = (sessionStorage.getItem("userRole") || "").toLowerCase();
 
 console.log("Current Role:", role);
@@ -8,27 +6,21 @@ console.log("Current Role:", role);
 if (!role || role !== "parent") {
     alert("Access Denied!");
 
-    // Redirect back to login page
-    window.location.href = "../login/login.html";
+     window.location.href = "../login/login.html";
 }
 
-// do not delete this the  //
-//=========//
-
-// Use variables from ../login/supabase.js (SUPABASE_URL, SUPABASE_ANON_KEY, window.supabaseClient)
-const headers = {
+  
+ const headers = {
     apikey: SUPABASE_ANON_KEY,
     Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
     "Content-Type": "application/json"
 };
 
 // ====== PAGE DETECTION ====== //
-// Detect which page is loaded and run appropriate logic
-
+ 
 document.addEventListener("DOMContentLoaded", async () => {
     try {
-        // Detect page by checking for unique elements
-        if (document.getElementById("feePageContainer")) {
+         if (document.getElementById("feePageContainer")) {
             await loadFeePaymentsPage();
         } else if (document.getElementById("reportCardPageContainer")) {
             await loadReportCardPage();
@@ -44,10 +36,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 });
 
-// ============================================================ //
-// ====== PARENT DASHBOARD (index.html) LOGIC ====== //
-// ============================================================ //
-
+ //   PARENT DASHBOARD   //
+ 
 async function loadParentDashboard() {
     try {
         const userId = sessionStorage.getItem("userId");
@@ -94,7 +84,7 @@ async function loadParentDashboard() {
     }
 }
 
-// ====== GREETING ====== //
+//   GREETING   //
 
 function setGreeting(fullName) {
     const hour = new Date().getHours();
@@ -111,7 +101,7 @@ function setGreeting(fullName) {
     if (subEl) subEl.textContent = `Here's an overview of your children's progress for ${monthName}.`;
 }
 
-// ====== DASHBOARD UI ====== //
+//   DASHBOARD UI   //
 
 function updateStatsCards(total, attendance, avgGrade, feesDue) {
     const el1 = document.getElementById("totalChildren");
@@ -268,10 +258,8 @@ function showEmptyState(message) {
     }
 }
 
-// ============================================================ //
-// ====== CHILDREN LIST PAGE (children_list.html) LOGIC ====== //
-// ============================================================ //
-
+ //   CHILDREN LIST PAGE  //
+ 
 async function loadChildrenListPage() {
     try {
         const userId = sessionStorage.getItem("userId");
@@ -294,8 +282,7 @@ async function loadChildrenListPage() {
             return;
         }
 
-        // Build detailed data for each child
-        const childrenProfiles = [];
+         const childrenProfiles = [];
         for (const child of children) {
             const profile = await buildChildProfile(child);
             childrenProfiles.push(profile);
@@ -303,8 +290,7 @@ async function loadChildrenListPage() {
 
         renderChildrenListCards(childrenProfiles);
 
-        // Setup search functionality
-        const searchInput = document.getElementById("childrenSearchInput");
+         const searchInput = document.getElementById("childrenSearchInput");
         if (searchInput) {
             searchInput.addEventListener("input", (e) => {
                 filterChildrenList(e.target.value, childrenProfiles);
@@ -334,18 +320,10 @@ async function buildChildProfile(childLink) {
     const student = childLink.students;
     const studentId = student.student_id;
     const user = student.users || {};
-
-    // Get enrollment info (class, section)
-    const enrollment = await fetchEnrollment(studentId);
-
-    // Get class teacher
-    const classTeacher = await fetchClassTeacher(enrollment);
-
-    // Get attendance rate (all time)
-    const attendanceRate = await calculateTotalAttendanceRate(studentId);
-
-    // Get GPA from exam results
-    const gpaData = await calculateGPA(studentId);
+      const enrollment = await fetchEnrollment(studentId);
+      const classTeacher = await fetchClassTeacher(enrollment);
+      const attendanceRate = await calculateTotalAttendanceRate(studentId);
+      const gpaData = await calculateGPA(studentId);
     const gpa = gpaData.gpa;
     const avgScore = gpaData.avgScore;
     const gradeLetter = avgScore ? scoreToGrade(avgScore) : "N/A";
@@ -374,8 +352,7 @@ async function buildChildProfile(childLink) {
 async function fetchClassTeacher(enrollment) {
     if (!enrollment || !enrollment.classId) return "N/A";
     try {
-        // First try: class_subjects table
-        const response = await fetch(
+         const response = await fetch(
             `${SUPABASE_URL}/rest/v1/class_subjects?class_id=eq.${enrollment.classId}&select=teacher_id,teachers(user_id,users(full_name))&limit=1`,
             { headers }
         );
@@ -384,8 +361,7 @@ async function fetchClassTeacher(enrollment) {
             return data[0].teachers.users.full_name;
         }
 
-        // Second try: classes.teacher_id directly
-        const classResp = await fetch(
+         const classResp = await fetch(
             `${SUPABASE_URL}/rest/v1/classes?class_id=eq.${enrollment.classId}&select=teacher_id,teachers(user_id,users(full_name))`,
             { headers }
         );
@@ -427,8 +403,7 @@ async function calculateGPA(studentId) {
         if (!data || data.length === 0) return { gpa: 0, avgScore: 0 };
 
         const avgScore = Math.round(data.reduce((sum, r) => sum + (r.score || 0), 0) / data.length);
-        // Convert percentage to 4.0 GPA scale
-        const gpa = (avgScore / 100) * 4.0;
+         const gpa = (avgScore / 100) * 4.0;
         return { gpa: Math.round(gpa * 10) / 10, avgScore };
     } catch (error) {
         console.error("Error calculating GPA:", error);
@@ -565,11 +540,8 @@ function showChildrenListEmpty(message) {
         if (p) p.textContent = message;
     }
 }
-
-// ============================================================ //
-// ====== SHARED DATA FETCHING FUNCTIONS ====== //
-// ============================================================ //
-
+ //   SHARED DATA FETCHING FUNCTIONS   //
+ 
 async function fetchParentByUserId(userId) {
     try {
         const response = await fetch(
@@ -724,7 +696,7 @@ async function checkFeeStatus(studentId) {
     }
 }
 
-// ====== SHARED CALCULATION FUNCTIONS ====== //
+//   SHARED CALCULATION FUNCTIONS   //
 
 function calculateOverallAttendance(childrenData) {
     if (childrenData.length === 0) return 0;
@@ -743,7 +715,7 @@ function countFeesDue(childrenData) {
     return childrenData.filter(c => c.feeStatus.hasDue).length;
 }
 
-// ====== SHARED UTILITY FUNCTIONS ====== //
+//   SHARED UTILITY FUNCTIONS   //
 
 function getInitials(name) {
     if (!name) return "?";
@@ -771,10 +743,8 @@ function getGradeColor(score) {
     return "bg-danger";
 }
 
-// ============================================================ //
-// ====== ATTENDANCE PAGE (attendance.html) LOGIC ====== //
-// ============================================================ //
-
+ //   ATTENDANCE PAGE    //
+ 
 async function loadAttendancePage() {
     try {
         const userId = sessionStorage.getItem("userId");
@@ -796,8 +766,7 @@ async function loadAttendancePage() {
             return;
         }
 
-        // Build attendance data for each child
-        const attendanceData = [];
+         const attendanceData = [];
         for (const child of children) {
             const data = await buildAttendanceData(child);
             attendanceData.push(data);
@@ -815,21 +784,17 @@ async function buildAttendanceData(childLink) {
     const studentId = student.student_id;
     const studentName = student.users ? student.users.full_name : "Unknown";
 
-    // Get enrollment for class/section
-    const enrollment = await fetchEnrollment(studentId);
+     const enrollment = await fetchEnrollment(studentId);
 
-    // Get ALL attendance records for this student
-    const allAttendance = await fetchAllAttendance(studentId);
+     const allAttendance = await fetchAllAttendance(studentId);
 
-    // Calculate totals
-    const totalDays = allAttendance.length;
+     const totalDays = allAttendance.length;
     const daysPresent = allAttendance.filter(a => a.status === "Present").length;
     const daysAbsent = allAttendance.filter(a => a.status === "Absent").length;
     const daysLate = allAttendance.filter(a => a.status === "Late").length;
     const attendancePercent = totalDays > 0 ? Math.round((daysPresent / totalDays) * 100) : 0;
 
-    // Group by month for monthly trend
-    const monthlyTrend = groupAttendanceByMonth(allAttendance);
+     const monthlyTrend = groupAttendanceByMonth(allAttendance);
 
     return {
         studentId,
@@ -876,8 +841,7 @@ function groupAttendanceByMonth(records) {
         }
     });
 
-    // Sort by date and return last 3 months
-    const sorted = Object.entries(months)
+     const sorted = Object.entries(months)
         .sort((a, b) => a[0].localeCompare(b[0]))
         .slice(-3)
         .map(([key, val]) => val);
@@ -906,13 +870,11 @@ function createAttendanceCard(child) {
     const initials = getInitials(child.studentName);
     const avatarColor = getAvatarColor(child.studentName);
 
-    // Attendance percentage badge color
-    let badgeClass = "bg-success";
+     let badgeClass = "bg-success";
     if (child.attendancePercent < 80) badgeClass = "bg-danger";
     else if (child.attendancePercent < 90) badgeClass = "bg-warning";
 
-    // Monthly trend bars
-    const monthlyHTML = renderMonthlyTrend(child.monthlyTrend);
+     const monthlyHTML = renderMonthlyTrend(child.monthlyTrend);
 
     return `
     <div class="attendance-card card border-0 shadow-sm mb-4">
@@ -996,10 +958,8 @@ function showAttendanceEmpty(message) {
     }
 }
 
-// ============================================================ //
-// ====== REPORT CARD PAGE (report_card.html) LOGIC ====== //
-// ============================================================ //
-
+ //   REPORT CARD PAGE   //
+ 
 async function loadReportCardPage() {
     try {
         const userId = sessionStorage.getItem("userId");
@@ -1021,8 +981,7 @@ async function loadReportCardPage() {
             return;
         }
 
-        // Build report card data for each child
-        const reportCards = [];
+         const reportCards = [];
         for (const child of children) {
             const report = await buildReportCardData(child);
             reportCards.push(report);
@@ -1040,31 +999,23 @@ async function buildReportCardData(childLink) {
     const studentId = student.student_id;
     const studentName = student.users ? student.users.full_name : "Unknown";
 
-    // Get enrollment for class/section
-    const enrollment = await fetchEnrollment(studentId);
+     const enrollment = await fetchEnrollment(studentId);
 
-    // Get class teacher
-    const classTeacher = await fetchClassTeacher(enrollment);
+     const classTeacher = await fetchClassTeacher(enrollment);
 
-    // Get latest exam info
-    const latestExam = await fetchLatestExam();
+     const latestExam = await fetchLatestExam();
 
-    // Get exam results (all subjects for latest exam)
-    const examResults = await fetchExamResultsForReport(studentId, latestExam ? latestExam.exam_id : null);
+     const examResults = await fetchExamResultsForReport(studentId, latestExam ? latestExam.exam_id : null);
 
-    // Calculate GPA from scores
-    const gpa = examResults.length > 0
+     const gpa = examResults.length > 0
         ? Math.round(((examResults.reduce((sum, r) => sum + r.score, 0) / examResults.length) / 100) * 4.0 * 10) / 10
         : 0;
 
-    // Get class rank (count students with higher avg in same class)
-    const classRank = await fetchClassRank(studentId, enrollment);
+     const classRank = await fetchClassRank(studentId, enrollment);
 
-    // Get total students in class
-    const totalInClass = await fetchTotalStudentsInClass(enrollment);
+     const totalInClass = await fetchTotalStudentsInClass(enrollment);
 
-    // Get teacher comment from reports table
-    const teacherComment = await fetchTeacherComment(studentId);
+     const teacherComment = await fetchTeacherComment(studentId);
 
     return {
         studentId,
@@ -1146,16 +1097,14 @@ function scoreToGrade(score) {
 async function fetchClassRank(studentId, enrollment) {
     if (!enrollment || !enrollment.classId) return "N/A";
     try {
-        // Get all students in same class with their average scores
-        const response = await fetch(
+         const response = await fetch(
             `${SUPABASE_URL}/rest/v1/enrollments?class_id=eq.${enrollment.classId}&status=eq.Active&select=student_id`,
             { headers }
         );
         const enrollments = await response.json();
         if (!enrollments || enrollments.length === 0) return "N/A";
 
-        // Get average score for each student
-        const studentScores = [];
+         const studentScores = [];
         for (const enr of enrollments) {
             const scoreResp = await fetch(
                 `${SUPABASE_URL}/rest/v1/exam_results?student_id=eq.${enr.student_id}&select=score&order=result_id.desc&limit=10`,
@@ -1168,11 +1117,9 @@ async function fetchClassRank(studentId, enrollment) {
             }
         }
 
-        // Sort by average descending
-        studentScores.sort((a, b) => b.avg - a.avg);
+         studentScores.sort((a, b) => b.avg - a.avg);
 
-        // Find rank of current student
-        const rank = studentScores.findIndex(s => s.studentId === studentId) + 1;
+         const rank = studentScores.findIndex(s => s.studentId === studentId) + 1;
         return rank > 0 ? rank : "N/A";
     } catch (error) {
         console.error("Error calculating class rank:", error);
@@ -1197,15 +1144,12 @@ async function fetchTotalStudentsInClass(enrollment) {
 
 async function fetchTeacherComment(studentId) {
     try {
-        // Try to get from reports table
-        const response = await fetch(
+         const response = await fetch(
             `${SUPABASE_URL}/rest/v1/reports?report_type=eq.Student&select=file_path&order=created_at.desc&limit=1`,
             { headers }
         );
         const data = await response.json();
-        // If reports have comments stored, return them
-        // Otherwise return a default empty
-        if (data && data.length > 0 && data[0].file_path) {
+         if (data && data.length > 0 && data[0].file_path) {
             return data[0].file_path;
         }
         return "";
@@ -1221,8 +1165,7 @@ function renderReportCardPage(reportCards) {
 
     if (loading) loading.remove();
 
-    // Filter out children with no exam results
-    const validReports = reportCards.filter(r => r.examResults.length > 0);
+     const validReports = reportCards.filter(r => r.examResults.length > 0);
 
     if (validReports.length === 0) {
         showReportCardEmpty("Report cards have not been published yet.");
@@ -1239,8 +1182,7 @@ function createReportCard(report) {
     const initials = getInitials(report.studentName);
     const avatarColor = getAvatarColor(report.studentName);
 
-    // Build subjects table rows
-    const tableRows = report.examResults.map(result => {
+     const tableRows = report.examResults.map(result => {
         const gradeBadgeColor = getGradeBadgeColor(result.grade);
         return `
         <tr>
@@ -1251,16 +1193,14 @@ function createReportCard(report) {
         </tr>`;
     }).join("");
 
-    // Teacher comment section
-    const commentHTML = report.teacherComment
+     const commentHTML = report.teacherComment
         ? `<div class="teacher-comment-box mt-4">
             <h6 class="fw-semibold mb-2">Teacher's Comment</h6>
             <p class="mb-0 small">${report.teacherComment}</p>
            </div>`
         : "";
 
-    // Rank display
-    const rankDisplay = report.classRank !== "N/A"
+     const rankDisplay = report.classRank !== "N/A"
         ? `${getOrdinal(report.classRank)} / ${report.totalInClass}`
         : "N/A";
 
@@ -1365,10 +1305,8 @@ function showReportCardEmpty(message) {
     }
 }
 
-// ============================================================ //
-// ====== FEE PAYMENTS PAGE (fee_payments.html) LOGIC ====== //
-// ============================================================ //
-
+ //   FEE PAYMENTS PAGE (fee_payments.html) LOGIC   //
+ 
 async function loadFeePaymentsPage() {
     try {
         const userId = sessionStorage.getItem("userId");
@@ -1413,18 +1351,14 @@ async function buildFeeData(childLink) {
     const studentId = student.student_id;
     const studentName = student.users ? student.users.full_name : "Unknown";
 
-    // Get enrollment for class/section
-    const enrollment = await fetchEnrollment(studentId);
+     const enrollment = await fetchEnrollment(studentId);
 
-    // Get all fee payments for this student
-    const payments = await fetchFeePayments(studentId);
+      const payments = await fetchFeePayments(studentId);
 
-    // Calculate overdue amount
-    const overduePayments = payments.filter(p => p.payment_status === "Unpaid" || p.payment_status === "Overdue");
+     const overduePayments = payments.filter(p => p.payment_status === "Unpaid" || p.payment_status === "Overdue");
     const overdueAmount = overduePayments.reduce((sum, p) => sum + (p.amount_paid || p.fee_amount || 0), 0);
 
-    // Determine overall status
-    const hasOverdue = overduePayments.length > 0;
+     const hasOverdue = overduePayments.length > 0;
 
     return {
         studentId,
@@ -1455,16 +1389,14 @@ function renderOutstandingAlert(feeData) {
     const alertContainer = document.getElementById("outstandingBalanceAlert");
     if (!alertContainer) return;
 
-    // Find children with overdue fees
-    const overdueChildren = feeData.filter(c => c.hasOverdue);
+     const overdueChildren = feeData.filter(c => c.hasOverdue);
 
     if (overdueChildren.length === 0) {
         alertContainer.classList.add("d-none");
         return;
     }
 
-    // Show the first overdue child in the alert
-    const firstOverdue = overdueChildren[0];
+     const firstOverdue = overdueChildren[0];
     const totalOverdue = overdueChildren.reduce((sum, c) => sum + c.overdueAmount, 0);
 
     alertContainer.classList.remove("d-none");
@@ -1506,8 +1438,7 @@ function createFeeCard(child) {
     const initials = getInitials(child.studentName);
     const avatarColor = getAvatarColor(child.studentName);
 
-    // Status badge for the header
-    let statusBadge = "";
+     let statusBadge = "";
     if (child.hasOverdue) {
         statusBadge = `
             <div class="d-flex align-items-center gap-2">
@@ -1518,8 +1449,7 @@ function createFeeCard(child) {
         statusBadge = `<span class="badge fee-badge-allpaid rounded-pill px-3 py-2"><i class="bi bi-check-circle me-1"></i> All Paid</span>`;
     }
 
-    // Build table rows
-    const tableRows = child.payments.map(payment => {
+     const tableRows = child.payments.map(payment => {
         const feeName = payment.fee_types ? payment.fee_types.fee_name : "Tuition Fee";
         const feeAmount = payment.fee_types ? payment.fee_types.amount : payment.amount_paid;
         const dueDate = payment.payment_date ? formatDate(payment.payment_date) : "—";

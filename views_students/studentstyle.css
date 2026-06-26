@@ -56,9 +56,7 @@
   color: white;
 }
 
-/* =========================
-   STUDENT MY SCHEDULE
-========================= */
+/* STUDENT MY SCHEDULE */
 
 .student-schedule {
   background: #f8f9fb;
@@ -87,9 +85,7 @@
   color: #5f2eea;
   margin-right: 6px;
 }
-/* =========================
-   STUDENT WEEKLY SCHEDULE
-========================= */
+/* STUDENT WEEKLY SCHEDULE */
 
 .schedule-table th {
   text-align: center;
@@ -170,26 +166,21 @@
   color: #dc3545;
   margin-right: 4px;
 }
-/* =========================
-   STUDENT GRADES
-========================= */
+/* STUDENT GRADES */
 
 .student-grades {
   background: #f8f9fb;
 }
-
 .grade-card {
   background: #fff;
   border-radius: 14px;
   padding: 16px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
-
 .grade-card.primary {
   background: linear-gradient(135deg, #5f2eea, #7b61ff);
   color: white;
 }
-
 .subject-grade {
   background: #fff;
   border-radius: 14px;
@@ -200,23 +191,19 @@
   align-items: center;
   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
-
 .subject-grade h6 {
   margin-bottom: 4px;
 }
-
 .scores {
   display: flex;
   gap: 15px;
   align-items: center;
   font-size: 0.9rem;
 }
-
 .scores strong {
   font-size: 1.1rem;
   color: #5f2eea;
 }
-
 .grade-badge {
   display: inline-flex;
   align-items: center;
@@ -239,79 +226,63 @@
 .grade-cminus{ background: #fef3c7; color: #92400e; }
 .grade-d     { background: #ffedd5; color: #9a3412; }
 .grade-f     { background: #fee2e2; color: #991b1b; }
-/* =========================
-   STUDENT ATTENDANCE
-========================= */
+/* STUDENT ATTENDANCE */
 
 .student-attendance {
   background: #f8f9fb;
 }
-
 .att-card {
   background: #fff;
   border-radius: 14px;
   padding: 16px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
-
 .att-card.primary {
   background: linear-gradient(135deg, #5f2eea, #7b61ff);
   color: white;
 }
-
 .calendar-box {
   background: #fff;
   border-radius: 14px;
   padding: 12px;
 }
-
 .calendar-grid {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 6px;
   text-align: center;
 }
-
 .calendar-days {
   display: grid;
   grid-template-columns: repeat(7, 1fr);
   gap: 6px;
   grid-column: 1 / -1;
 }
-
 .calendar-cell {
   padding: 8px;
   border-radius: 8px;
   cursor: pointer;
 }
-
 .calendar-cell.present {
   background: #d1e7dd;
 }
-
 .calendar-cell.absent {
   background: #f8d7da;
 }
-
 .calendar-cell.late {
   background: #fff3cd;
 }
-
 .calendar-cell.empty {
   background: transparent;
 }
-
 .day-detail {
   font-size: 0.9rem;
 }
-/* =========================
-   STUDENT ANNOUNCEMENTS
-========================= */
+/* STUDENT ANNOUNCEMENTS */
 
 .student-announcements {
   background: #f8f9fb;
 }
-
 .announcement-card {
   background: #fff;
   border-radius: 14px;
@@ -319,18 +290,15 @@
   margin-bottom: 12px;
   box-shadow: 0 4px 12px rgba(0,0,0,0.05);
 }
-
 .announcement-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 6px;
 }
-
 .announcement-card h6 {
   margin-bottom: 4px;
 }
-
 .announcement-card p {
   font-size: 0.9rem;
   color: #495057;

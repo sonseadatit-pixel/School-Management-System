@@ -1,7 +1,5 @@
-// =====================
-// AUTH & SESSION CHECK
-// =====================
-const role = (sessionStorage.getItem("userRole") || "").toLowerCase();
+ // AUTH & SESSION CHECK
+ const role = (sessionStorage.getItem("userRole") || "").toLowerCase();
 const user = JSON.parse(sessionStorage.getItem("user"));
 
 console.log("Current Role:", role);
@@ -471,10 +469,8 @@ async function loadAtRiskStudents() {
   }
 }
 
-// =====================
-// MY CLASSES PAGE
-// =====================
-let currentClassId = null;
+ // MY CLASSES PAGE
+ let currentClassId = null;
 let currentClassName = "";
 
 function initMyClasses() {
@@ -690,20 +686,13 @@ async function loadStudents() {
   }
 }
 
-// =====================
-// PLACEHOLDERS
-// =====================
-function initTeacherAttendance() {}
+ // PLACEHOLDERS
+ function initTeacherAttendance() {}
 function initGradebook() {}
-
-
-// =====================
-// ATTENDANCE PAGE
-// =====================
-function initTeacherAttendance() {
+ // ATTENDANCE PAGE
+ function initTeacherAttendance() {
   loadAttendanceClasses();
   initAttendanceDateTime();
-
   document.getElementById("saveAttendance")?.addEventListener("click", saveAttendance);
   document.getElementById("resetAttendance")?.addEventListener("click", resetAttendance);
   document.getElementById("attendanceDate")?.addEventListener("change", () => {
@@ -721,16 +710,13 @@ async function loadAttendanceClasses() {
     supabaseClient.from("class_subjects").select(`class_subject_id, classes (class_name), subjects (subject_name)`).in("teacher_id", teacherIds.length ? teacherIds : [0]),
     supabaseClient.from("classes").select("class_id, class_name").in("teacher_id", teacherIds.length ? teacherIds : [0])
   ]);
-
   select.innerHTML = `<option value="">Select Class</option>`;
-
   (csRes.data || []).forEach(c => {
     const opt = document.createElement("option");
     opt.value = c.class_subject_id;
     opt.textContent = `${c.subjects.subject_name} – ${c.classes.class_name}`;
     select.appendChild(opt);
   });
-
   (hrRes.data || []).forEach(c => {
     const opt = document.createElement("option");
     opt.value = `hr_${c.class_id}`;
@@ -743,7 +729,6 @@ async function loadAttendanceClasses() {
 
 let currentAttendanceClassId = null;
 let currentAttendanceSubjectId = null;
-
 // Load students
 async function loadAttendanceStudents(classSubjectId) {
   const list = document.getElementById("attendanceList");
@@ -769,12 +754,11 @@ async function loadAttendanceStudents(classSubjectId) {
     classId = cs.class_id;
     subjectId = cs.subject_id;
   }
-
   currentAttendanceClassId = classId;
   currentAttendanceSubjectId = subjectId;
   const attendanceDate = document.getElementById("attendanceDate")?.value || new Date().toISOString().slice(0, 10);
 
-  // ✅ STEP 2: Load students using class_id
+  // Load students using class_id
   const { data, error } = await supabaseClient
     .from("enrollments")
     .select(`
@@ -795,7 +779,7 @@ async function loadAttendanceStudents(classSubjectId) {
 
   document.getElementById("totalStudents").innerText = data.length;
 
-  // ✅ STEP 2b: Fetch existing attendance records for this class + date
+  // Fetch existing attendance records for this class + date
   const { data: existingAttendance } = await supabaseClient
     .from("attendance")
     .select("student_id, status")
@@ -807,7 +791,7 @@ async function loadAttendanceStudents(classSubjectId) {
     attendanceMap[a.student_id] = a.status;
   });
 
-  // ✅ STEP 3: Render students with student_id stored in data attribute
+  // Render students with student_id stored in data attribute
   data.forEach(s => {
     const savedStatus = attendanceMap[s.student_id] || "Present";
     const statuses = ["Present", "Absent", "Late", "Excused"];
@@ -827,17 +811,14 @@ async function loadAttendanceStudents(classSubjectId) {
       </div>
     `;
   });
-
   recalcAttendance();
 }
 
 function setStatus(btn, status) {
   const row = btn.closest(".attendance-row");
   row.dataset.status = status;
-
   row.querySelectorAll(".status-btn").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
-
   recalcAttendance();
 }
 
@@ -851,7 +832,6 @@ function recalcAttendance() {
     if (r.dataset.status === "Late") l++;
     if (r.dataset.status === "Excused") e++;
   });
-
   document.getElementById("countPresent").innerText = p;
   document.getElementById("countAbsent").innerText = a;
   document.getElementById("countLate").innerText = l;
@@ -881,7 +861,6 @@ async function saveAttendance() {
     alert("No students to save.");
     return;
   }
-
   const records = [];
   rows.forEach(row => {
     const studentId = row.dataset.studentId;
@@ -903,19 +882,16 @@ async function saveAttendance() {
     alert("No valid attendance records to save.");
     return;
   }
-
   try {
     const { error: delError } = await supabaseClient
       .from("attendance")
       .delete()
       .eq("class_id", currentAttendanceClassId)
       .eq("attendance_date", attendanceDate);
-
     if (delError) {
       alert("Failed to update: " + delError.message);
       return;
     }
-
     const { error } = await supabaseClient.from("attendance").insert(records);
 
     if (error) {
@@ -949,10 +925,7 @@ function updateAttendanceTime() {
 
   timeDisplay.innerText = `${hh}:${mm}`;
 }
-
-// =====================
 // GRADEBOOK PAGE
-// =====================
 let currentGradebookClassSubjectId = null;
 let currentGradebookMidtermId = null;
 let currentGradebookFinalId = null;
@@ -970,7 +943,6 @@ function initGradebook() {
       document.getElementById("examInfo").textContent = "";
     }
   });
-
   document.getElementById("saveGradebookBtn")?.addEventListener("click", saveGradebook);
   document.getElementById("studentSearch")?.addEventListener("input", filterGradebook);
 }
@@ -1034,7 +1006,6 @@ async function loadGradebookStudents(classSubjectId) {
     classId = cs.class_id;
     subjectId = cs.subject_id;
   }
-
   const { data: enrollData } = await supabaseClient
     .from("enrollments")
     .select(`
@@ -1051,8 +1022,7 @@ async function loadGradebookStudents(classSubjectId) {
     return;
   }
 
-  // Find midterm and final exams for this class
-  let examsQuery = supabaseClient.from("exams").select("exam_id, exam_name").eq("class_id", classId).order("exam_id", { ascending: true });
+   let examsQuery = supabaseClient.from("exams").select("exam_id, exam_name").eq("class_id", classId).order("exam_id", { ascending: true });
   if (subjectId) examsQuery = examsQuery.eq("subject_id", subjectId);
   const { data: exams } = await examsQuery;
 
@@ -1060,8 +1030,7 @@ async function loadGradebookStudents(classSubjectId) {
   let finalExam = null;
 
   if (exams && exams.length > 0) {
-    // Try to match by name
-    for (const ex of exams) {
+     for (const ex of exams) {
       const name = ex.exam_name.toLowerCase();
       if (name.includes("midterm") || name.includes("mid-term") || name.includes("mid term")) {
         midtermExam = ex;
@@ -1070,8 +1039,7 @@ async function loadGradebookStudents(classSubjectId) {
         finalExam = ex;
       }
     }
-    // Fallback: use first exam as midterm, second as final
-    if (!midtermExam && exams.length >= 1) midtermExam = exams[0];
+     if (!midtermExam && exams.length >= 1) midtermExam = exams[0];
     if (!finalExam && exams.length >= 2) finalExam = exams[1];
   }
 
@@ -1193,8 +1161,7 @@ async function saveGradebook() {
   }
 
   try {
-    // Auto-create midterm exam if needed
-    if (hasMidterm && !currentGradebookMidtermId) {
+     if (hasMidterm && !currentGradebookMidtermId) {
       const { data: newExam } = await supabaseClient.from("exams").insert([{
         exam_name: "Midterm Exam",
         subject_id: cs.subject_id,
@@ -1205,9 +1172,7 @@ async function saveGradebook() {
       }]).select("exam_id").single();
       currentGradebookMidtermId = newExam.exam_id;
     }
-
-    // Auto-create final exam if needed
-    if (hasFinal && !currentGradebookFinalId) {
+     if (hasFinal && !currentGradebookFinalId) {
       const { data: newExam } = await supabaseClient.from("exams").insert([{
         exam_name: "Final Exam",
         subject_id: cs.subject_id,
@@ -1218,22 +1183,17 @@ async function saveGradebook() {
       }]).select("exam_id").single();
       currentGradebookFinalId = newExam.exam_id;
     }
-
     // Build records
     const midtermRecords = [];
     const finalRecords = [];
-
     rows.forEach(row => {
       const midInput = row.querySelector(".grade-midterm");
       const finInput = row.querySelector(".grade-final");
       if (!midInput || !finInput) return;
-
       const studentId = midInput.dataset.studentId;
       if (!studentId) return;
-
       const midScore = midInput.value.trim();
       const finScore = finInput.value.trim();
-
       if (currentGradebookMidtermId && midScore !== "") {
         midtermRecords.push({
           student_id: Number(studentId),
@@ -1242,7 +1202,6 @@ async function saveGradebook() {
           score: Number(midScore)
         });
       }
-
       if (currentGradebookFinalId && finScore !== "") {
         finalRecords.push({
           student_id: Number(studentId),
@@ -1252,23 +1211,19 @@ async function saveGradebook() {
         });
       }
     });
-
     // Save midterm
     if (midtermRecords.length) {
       await supabaseClient.from("exam_results").delete().eq("exam_id", currentGradebookMidtermId);
       const { error } = await supabaseClient.from("exam_results").insert(midtermRecords);
       if (error) { alert("Midterm save failed: " + error.message); return; }
     }
-
     // Save final
     if (finalRecords.length) {
       await supabaseClient.from("exam_results").delete().eq("exam_id", currentGradebookFinalId);
       const { error } = await supabaseClient.from("exam_results").insert(finalRecords);
       if (error) { alert("Final save failed: " + error.message); return; }
     }
-
     alert(`Grades saved! ${midtermRecords.length} midterm + ${finalRecords.length} final ✅`);
-
     // Refresh to show updated exam info
     loadGradebookStudents(currentGradebookClassSubjectId);
   } catch (err) {
@@ -1283,17 +1238,13 @@ function filterGradebook(e) {
     row.style.display = name?.includes(keyword) ? "" : "none";
   });
 }
-
-// =====================
 // EXAM SCHEDULE PAGE
-// =====================
-let examScheduleFilter = "All";
+ let examScheduleFilter = "All";
 let editingExamId = null;
 
 function initExamSchedule() {
   renderCalendar();
   loadExams();
-
   document.querySelectorAll(".filter-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
@@ -1302,34 +1253,25 @@ function initExamSchedule() {
       loadExams();
     });
   });
-
   document.getElementById("openCreateExamBtn")?.addEventListener("click", () => openExamModal());
   document.getElementById("saveExamBtn")?.addEventListener("click", saveExam);
 }
 
-// =====================
-// CALENDAR
-// =====================
-function renderCalendar() {
+ // CALENDAR
+ function renderCalendar() {
   const calendarDates = document.getElementById("calendarDates");
   if (!calendarDates) return;
-
   const today = new Date();
   const year = today.getFullYear();
   const month = today.getMonth();
-
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-
   document.getElementById("calendarMonth").innerText =
     today.toLocaleDateString(undefined, { month: "long", year: "numeric" });
-
   calendarDates.innerHTML = "";
-
   for (let i = 0; i < firstDay; i++) {
     calendarDates.innerHTML += `<div class="calendar-cell empty"></div>`;
   }
-
   for (let d = 1; d <= daysInMonth; d++) {
     const isToday = d === today.getDate();
     calendarDates.innerHTML += `
@@ -1357,18 +1299,14 @@ async function openExamModal(examData) {
   const editId = document.getElementById("editExamId");
   const subjectSelect = document.getElementById("examSubjectSelect");
   const classSelect = document.getElementById("examClassSelect");
-
   const [csDataRes, hrRes] = await Promise.all([
     supabaseClient.from("class_subjects").select(`class_id, subject_id, classes ( class_name ), subjects ( subject_name )`).in("teacher_id", teacherIds.length ? teacherIds : [0]),
     supabaseClient.from("classes").select("class_id, class_name").in("teacher_id", teacherIds.length ? teacherIds : [0])
   ]);
-
   const csData = csDataRes.data || [];
-
   const seenSubjects = {}, seenClasses = {};
   subjectSelect.innerHTML = `<option value="">Select subject</option>`;
   classSelect.innerHTML = `<option value="">Select class</option>`;
-
   (csData || []).forEach(c => {
     if (c.subject_id && !seenSubjects[c.subject_id]) {
       seenSubjects[c.subject_id] = true;
@@ -1379,14 +1317,12 @@ async function openExamModal(examData) {
       classSelect.innerHTML += `<option value="${c.class_id}">${c.classes?.class_name || "Class"}</option>`;
     }
   });
-
   (hrRes.data || []).forEach(c => {
     if (!seenClasses[c.class_id]) {
       seenClasses[c.class_id] = true;
       classSelect.innerHTML += `<option value="${c.class_id}">${c.class_name} (Homeroom)</option>`;
     }
   });
-
   if (examData) {
     editingExamId = examData.exam_id;
     titleEl.textContent = "Edit Exam";
@@ -1408,7 +1344,6 @@ async function openExamModal(examData) {
     document.getElementById("examMaxMarksInput").value = 100;
     document.getElementById("examStatusSelect").value = "Draft";
   }
-
   const modal = new bootstrap.Modal(document.getElementById("examModal"));
   modal.show();
 }
@@ -1420,12 +1355,10 @@ async function saveExam() {
   const examDate = document.getElementById("examDateInput").value;
   const maxMarks = Number(document.getElementById("examMaxMarksInput").value);
   const status = document.getElementById("examStatusSelect").value;
-
   if (!examName || !subjectId || !classId || !examDate) {
     alert("Please fill all required fields.");
     return;
   }
-
   const payload = {
     exam_name: examName,
     subject_id: Number(subjectId),
@@ -1434,7 +1367,6 @@ async function saveExam() {
     max_marks: maxMarks || 100,
     status
   };
-
   try {
     let error;
     if (editingExamId) {
@@ -1447,7 +1379,6 @@ async function saveExam() {
       alert("Failed to save: " + error.message);
       return;
     }
-
     bootstrap.Modal.getInstance(document.getElementById("examModal"))?.hide();
     editingExamId = null;
     loadExams();
@@ -1475,16 +1406,13 @@ async function deleteExam(examId) {
 async function loadExams() {
   const list = document.getElementById("examList");
   if (!list) return;
-
   list.innerHTML = `<div class="text-muted text-center py-4">Loading exams...</div>`;
-
   try {
     const classIds = await getTeacherClassIds();
     if (!classIds.length) {
       list.innerHTML = `<div class="text-muted text-center py-4">No classes assigned to you.</div>`;
       return;
     }
-
     const { data: exams } = await supabaseClient
       .from("exams")
       .select(`
@@ -1589,7 +1517,6 @@ async function editExam(examId) {
 
   if (exam) openExamModal(exam);
 }
-
 function getExamBadge(status) {
   switch (status) {
     case "Today":

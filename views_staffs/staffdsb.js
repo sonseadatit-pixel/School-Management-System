@@ -30,12 +30,9 @@ if (role !== "staff") {
   alert("Access Denied!");
   window.location.href = "../login/login.html";
 }
-
-console.log("Staff dashboard loaded");
-
-const page = window.location.pathname.split('/').pop() || 'index.html';
-
-document.addEventListener("DOMContentLoaded", async () => {
+ console.log("Staff dashboard loaded");
+ const page = window.location.pathname.split('/').pop() || 'index.html';
+ document.addEventListener("DOMContentLoaded", async () => {
   if (page === 'index.html') {
     await loadTotalStudents();
     await loadFinanceStats();
@@ -70,8 +67,7 @@ document.getElementById("pendingEnrollmentPrevPage")?.addEventListener("click", 
     renderPendingEnrollments();
   }
 });
-
-document.getElementById("pendingEnrollmentNextPage")?.addEventListener("click", function () {
+ document.getElementById("pendingEnrollmentNextPage")?.addEventListener("click", function () {
   const data = window._enrollmentsData || [];
   const totalPages = Math.max(1, Math.ceil(data.length / (window._enrollmentPageSize || 10)));
   if ((window._enrollmentPage || 1) < totalPages) {
@@ -79,15 +75,13 @@ document.getElementById("pendingEnrollmentNextPage")?.addEventListener("click", 
     renderPendingEnrollments();
   }
 });
-
-document.getElementById("enrollmentPrevPage")?.addEventListener("click", function () {
+ document.getElementById("enrollmentPrevPage")?.addEventListener("click", function () {
   if ((window._enrollmentPage || 1) > 1) {
     window._enrollmentPage--;
     renderEnrollments();
   }
 });
-
-document.getElementById("enrollmentNextPage")?.addEventListener("click", function () {
+ document.getElementById("enrollmentNextPage")?.addEventListener("click", function () {
   const data = window._enrollmentData || [];
   const totalPages = Math.max(1, Math.ceil(data.length / 15));
   if ((window._enrollmentPage || 1) < totalPages) {
@@ -95,8 +89,7 @@ document.getElementById("enrollmentNextPage")?.addEventListener("click", functio
     renderEnrollments();
   }
 });
-
- async function loadTotalStudents() {
+  async function loadTotalStudents() {
   const { data, error } = await supabaseClient
     .from("students")
     .select("student_id");
@@ -112,9 +105,7 @@ document.getElementById("enrollmentNextPage")?.addEventListener("click", functio
   // FINANCE STATS
  async function loadFinanceStats() {
   const today = new Date().toISOString().split("T")[0];
-
-  // ✅ PAID TODAY (REAL SYSTEM)
-  const { data: paidToday, error } = await supabaseClient
+    const { data: paidToday, error } = await supabaseClient
     .from("fee_payments")
     .select("amount_paid, student_id, payment_date")
     .eq("payment_status", "Paid")
@@ -125,18 +116,17 @@ document.getElementById("enrollmentNextPage")?.addEventListener("click", functio
     console.error("Finance error:", error.message);
     return;
   }
+   console.log("Paid today records:", paidToday);
 
-  console.log("Paid today records:", paidToday);
-
-  // ✅ Daily Collection = SUM money
+  // SUM money
   let totalPaid = 0;
   paidToday.forEach(p => totalPaid += Number(p.amount_paid || 0));
   document.getElementById("dailyCollection").innerText = `$${totalPaid}`;
 
-  // ✅ Paid Today = NUMBER OF PAYMENTS (rows)
+  // Paid Today
   document.getElementById("paidToday").innerText = paidToday.length;
 
-  // ✅ Pending Payments (UNPAID)
+  // Pending Payments  
   const { data: pending } = await supabaseClient
     .from("fee_payments")
     .select("amount_paid")
@@ -165,42 +155,35 @@ document.getElementById("enrollmentNextPage")?.addEventListener("click", functio
     `)
     .order("enrollment_id", { ascending: false })
     .limit(500);
-
-  if (error) {
+   if (error) {
     console.error("Enrollments error:", error.message);
     const tbody = document.getElementById("pendingEnrollments");
     if (tbody) tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">Error loading requests</td></tr>`;
     return;
   }
-
-  window._enrollmentsData = data || [];
+    window._enrollmentsData = data || [];
   window._enrollmentPage = 1;
   window._enrollmentPageSize = 10;
   renderPendingEnrollments();
 }
-
-function renderPendingEnrollments() {
+ function renderPendingEnrollments() {
   const tbody = document.getElementById("pendingEnrollments");
   if (!tbody) return;
-
-  const data = window._enrollmentsData || [];
+   const data = window._enrollmentsData || [];
   const page = window._enrollmentPage || 1;
   const pageSize = window._enrollmentPageSize || 10;
   const totalPages = Math.max(1, Math.ceil(data.length / pageSize));
-
-  if (page > totalPages) window._enrollmentPage = totalPages;
+   if (page > totalPages) window._enrollmentPage = totalPages;
   const start = (page - 1) * pageSize;
   const pageData = data.slice(start, start + pageSize);
-
-  if (!data.length) {
+   if (!data.length) {
     tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted">No enrollment records</td></tr>`;
     document.getElementById("pendingEnrollmentPaginationInfo").textContent = "0 of 0";
     document.getElementById("pendingEnrollmentPrevPage").disabled = true;
     document.getElementById("pendingEnrollmentNextPage").disabled = true;
     return;
   }
-
-  tbody.innerHTML = pageData.map(row => `
+   tbody.innerHTML = pageData.map(row => `
     <tr>
       <td>${row.students?.users?.full_name || "-"}</td>
       <td>${row.classes?.class_name || "-"}</td>
@@ -218,19 +201,16 @@ function renderPendingEnrollments() {
 
   document.getElementById("pendingEnrollmentPaginationInfo").textContent =
     `${data.length > 0 ? start + 1 : 0}–${Math.min(start + pageSize, data.length)} of ${data.length}`;
-
-  document.getElementById("pendingEnrollmentPrevPage").disabled = page <= 1;
+   document.getElementById("pendingEnrollmentPrevPage").disabled = page <= 1;
   document.getElementById("pendingEnrollmentNextPage").disabled = page >= totalPages;
 }
-
- // ACTIONS
+  // ACTIONS
  async function approveEnrollment(id) {
   await supabaseClient
     .from("enrollments")
     .update({ status: "Active" })
     .eq("enrollment_id", id);
-
-  loadPendingEnrollments();
+   loadPendingEnrollments();
 }
 
 async function rejectEnrollment(id) {
@@ -238,38 +218,27 @@ async function rejectEnrollment(id) {
     .from("enrollments")
     .update({ status: "Rejected" })
     .eq("enrollment_id", id);
-
-  loadPendingEnrollments();
+   loadPendingEnrollments();
 }
-
-// =====================
-// LOAD STATS (Enrollment)
-// =====================
-async function loadStats() {
+ // LOAD STATS (Enrollment)
+ async function loadStats() {
   const { data, error } = await supabaseClient
     .from("enrollments")
     .select("status");
-
-  if (error || !data) {
+   if (error || !data) {
     document.getElementById("statTotal").innerText = "0";
     return;
   }
-
-  document.getElementById("statTotal").innerText = data.length;
+   document.getElementById("statTotal").innerText = data.length;
   document.getElementById("statPending").innerText = data.filter(e => e.status === "Pending").length;
   document.getElementById("statApproved").innerText = data.filter(e => e.status === "Approved").length;
   document.getElementById("statEnrolled").innerText = data.filter(e => e.status === "Enrolled").length;
   document.getElementById("statRejected").innerText = data.filter(e => e.status === "Rejected").length;
 }
-
-// =====================
-// LOAD TABLE
-// =====================
-
-async function loadEnrollments() {
+ // LOAD TABLE
+ async function loadEnrollments() {
   let data, error;
-
-  try {
+   try {
     const res = await supabaseClient
       .from("enrollments")
       .select(`
@@ -305,16 +274,13 @@ async function loadEnrollments() {
     data = res.data;
     error = res.error;
   }
-
-  if (error || !data) {
+   if (error || !data) {
     const tbody = document.getElementById("enrollmentTable");
     tbody.innerHTML = `<tr><td colspan="8" class="text-center text-muted">Error loading enrollments</td></tr>`;
     return;
   }
-
-  window._enrollmentData = [];
-
-  for (const row of data) {
+   window._enrollmentData = [];
+   for (const row of data) {
     let subjects = [];
     try {
       const res = await supabaseClient
@@ -330,8 +296,7 @@ async function loadEnrollments() {
     }
     window._enrollmentData.push({ ...row, subjects });
   }
-
-  populateEnrollmentFilters();
+   populateEnrollmentFilters();
   renderEnrollments();
 }
 
@@ -460,10 +425,8 @@ function statusColor(status) {
   }[status] || "secondary";
 }
 
-// =====================
-// UPDATE STATUS
-// =====================
-async function updateStatus(id, status) {
+ // UPDATE STATUS
+ async function updateStatus(id, status) {
   await supabaseClient.from("enrollments")
     .update({ status })
     .eq("enrollment_id", id);
@@ -472,10 +435,8 @@ async function updateStatus(id, status) {
   loadEnrollments();
 }
 
-// =====================
-// DYNAMIC CLASS ENTRIES
-// =====================
-function classEntryTemplate(index) {
+ // DYNAMIC CLASS ENTRIES
+ function classEntryTemplate(index) {
   return `
     <div class="class-entry card bg-light p-3 mb-2" data-index="${index}">
       <div class="row g-2 align-items-end px-0">
@@ -538,15 +499,11 @@ function populateEntryDropdowns(entry) {
   const sectionSelect = entry.querySelector(".section-select");
   const subjectSelect = entry.querySelector(".subject-select");
   const roomSelect = entry.querySelector(".room-select");
-
-  // Populate classes
-  classSelect.innerHTML = '<option value="">Select Class</option>';
+    classSelect.innerHTML = '<option value="">Select Class</option>';
   (window._classes || []).forEach(c =>
     classSelect.innerHTML += `<option value="${c.class_id}">${c.class_name}</option>`
   );
-
-  // Leave section, subject, room empty until a class is selected
-  sectionSelect.innerHTML = '<option value="">Select Section first</option>';
+    sectionSelect.innerHTML = '<option value="">Select Section first</option>';
   subjectSelect.innerHTML = '';
   roomSelect.innerHTML = '<option value="">Select Section first</option>';
   const countEl = entry.querySelector(".subject-count");
@@ -584,15 +541,12 @@ async function filterSubjectsByClass(classSelect) {
     return;
   }
 
-  // Filter sections by class_id
-  (window._sections || []).forEach(s => {
+   (window._sections || []).forEach(s => {
     if (String(s.class_id) === classId) {
       sectionSelect.innerHTML += `<option value="${s.section_id}">${s.section_name}</option>`;
     }
   });
-
-  // Filter subjects via class_subjects
-  const { data: classSubjects, error } = await supabaseClient
+    const { data: classSubjects, error } = await supabaseClient
     .from("class_subjects")
     .select("subject_id")
     .eq("class_id", classId);
@@ -606,8 +560,7 @@ async function filterSubjectsByClass(classSelect) {
   const allowedIds = new Set((classSubjects || []).map(cs => cs.subject_id));
 
   if (!allowedIds.size) {
-    // Fallback: show all subjects if none are assigned to this class
-    populateAllSubjects(subjectSelect);
+     populateAllSubjects(subjectSelect);
     const allCount = (window._subjects || []).length;
     subjectCount.textContent = `${allCount} subjects available (no specific assignment for this class)`;
     return;
@@ -661,10 +614,8 @@ function updateTotalFee() {
   document.getElementById("totalFeeDisplay").textContent = `$${total.toFixed(2)}`;
 }
 
-// =====================
-// NEW ENROLLMENT
-// =====================
-async function submitEnrollment() {
+ // NEW ENROLLMENT
+ async function submitEnrollment() {
   const studentName = document.getElementById("studentName");
   const guardianPhone = document.getElementById("guardianPhone");
   const yearEl = document.getElementById("academicYearId");
@@ -694,8 +645,7 @@ async function submitEnrollment() {
     return;
   }
 
-  // 1️⃣ Create USER
-  const studentRoleId = await getStudentRoleId();
+   const studentRoleId = await getStudentRoleId();
   const { data: user, error: userError } = await supabaseClient
     .from("users")
     .insert({
@@ -709,8 +659,7 @@ async function submitEnrollment() {
 
   if (userError) { alert("Error creating user"); return; }
 
-  // 2️⃣ Create STUDENT
-  const { data: student, error: studentError } = await supabaseClient
+   const { data: student, error: studentError } = await supabaseClient
     .from("students")
     .insert({
       user_id: user.user_id,
@@ -722,8 +671,7 @@ async function submitEnrollment() {
 
   if (studentError) { alert("Error creating student"); return; }
 
-  // 3️⃣ Create ENROLLMENT(s) — one per class
-  for (const entry of entries) {
+   for (const entry of entries) {
     const classId = entry.querySelector(".class-select").value;
     const sectionId = entry.querySelector(".section-select").value;
     const subjectSelect = entry.querySelector(".subject-select");
@@ -749,8 +697,7 @@ async function submitEnrollment() {
       enrollment = res.data;
       enrollError = res.error;
     } catch (_) {
-      // room_name column may not exist yet — retry without it
-      const res = await supabaseClient
+       const res = await supabaseClient
         .from("enrollments")
         .insert({
           student_id: student.student_id,
@@ -770,8 +717,7 @@ async function submitEnrollment() {
 
     console.log("Selected subjects for enrollment:", selectedSubjects, "class:", classId);
 
-    // Save subjects for this enrollment
-    if (selectedSubjects.length) {
+     if (selectedSubjects.length) {
       const { error: subjError } = await supabaseClient
         .from("enrollment_subjects")
         .insert(
@@ -816,8 +762,7 @@ async function loadDropdowns() {
     rRes = await supabaseClient.from("rooms").select("room_id, room_name");
   } catch (_) { /* rooms table may not exist */ }
 
-  // Load classes, sections, years, subjects, fee_types globally
-  const [cRes, sRes, yRes, subRes, fRes] = await Promise.all([
+   const [cRes, sRes, yRes, subRes, fRes] = await Promise.all([
     supabaseClient.from("classes").select("class_id, class_name"),
     supabaseClient.from("sections").select("section_id, section_name, room_name, class_id"),
     supabaseClient.from("academic_years").select("academic_year_id, year_name"),
@@ -842,20 +787,17 @@ async function loadDropdowns() {
     });
   }
 
-  // Academic years
-  (yRes.data || []).forEach(y =>
+   (yRes.data || []).forEach(y =>
     yearEl.innerHTML += `<option value="${y.academic_year_id}">${y.year_name}</option>`
   );
 
-  // Fee types
-  if (feeTypeEl) {
+   if (feeTypeEl) {
     (fRes.data || []).forEach(f =>
       feeTypeEl.innerHTML += `<option value="${f.fee_type_id}">${f.fee_name} — $${f.amount}</option>`
     );
   }
 
-  // Render first class entry
-  const container = document.getElementById("classEntries");
+   const container = document.getElementById("classEntries");
   if (container) {
     container.innerHTML = classEntryTemplate(0);
     populateEntryDropdowns(container.firstElementChild);
@@ -863,13 +805,10 @@ async function loadDropdowns() {
 }
 
 
-//Fee Collection page
-let selectedPaymentId = null;
+ let selectedPaymentId = null;
 
-// =====================
-// LOAD FEE STATS
-// =====================
-async function loadFeeStats() {
+ // LOAD FEE STATS
+ async function loadFeeStats() {
   const { data } = await supabaseClient
     .from("fee_payments")
     .select("amount_paid, payment_status");
@@ -895,8 +834,7 @@ async function loadFeeStats() {
   document.getElementById("statRate").innerText = `${rate}%`;
 }
 
-// =====================
-// LOAD UNPAID STUDENTS (FEE PAGE)
+ // LOAD UNPAID STUDENTS (FEE PAGE)
 // =====================
 async function loadFeeUnpaid() {
   try {
@@ -926,8 +864,7 @@ async function loadFeeUnpaid() {
       tbody.innerHTML = `<tr><td colspan="3" class="text-center text-muted">All students have paid</td></tr>`;
       return;
     }
-
-    unpaid.forEach(s => {
+     unpaid.forEach(s => {
       tbody.innerHTML += `
         <tr>
           <td>${s.users?.full_name || "-"}</td>
@@ -945,10 +882,8 @@ async function loadFeeUnpaid() {
   }
 }
 
-// =====================
-// LOAD FEE TYPES FOR MODAL
-// =====================
-async function loadFeeTypesForModal() {
+  // LOAD FEE TYPES FOR MODAL
+ async function loadFeeTypesForModal() {
   const { data } = await supabaseClient.from("fee_types").select("fee_type_id, fee_name, amount");
   const sel = document.getElementById("paymentFeeType");
   if (!sel) return;
@@ -957,11 +892,8 @@ async function loadFeeTypesForModal() {
     sel.innerHTML += `<option value="${f.fee_type_id}" data-amount="${f.amount}">${f.fee_name} — $${f.amount}</option>`;
   });
 }
-
-// =====================
-// LOAD TABLE
-// =====================
-async function loadPayments() {
+   // LOAD TABLE
+ async function loadPayments() {
   const filter = document.getElementById("paymentFilter")?.value || "";
 
   let query = supabaseClient
@@ -1026,10 +958,8 @@ function paymentStatusColor(status) {
   }[status] || "secondary";
 }
 
-// =====================
-// RECORD PAYMENT
-// =====================
-function openPayment(id) {
+ // RECORD PAYMENT
+ function openPayment(id) {
   document.getElementById("paymentModalTitle").textContent = "Record Payment";
   document.getElementById("paymentId").value = id;
   document.getElementById("paymentStudentId").value = "";
@@ -1061,8 +991,7 @@ async function confirmPayment() {
   if (!method) { alert("Select a payment method"); return; }
 
   if (paymentId) {
-    // UPDATE existing fee_payment to Paid
-    await supabaseClient
+     await supabaseClient
       .from("fee_payments")
       .update({
         payment_status: "Paid",
@@ -1071,11 +1000,9 @@ async function confirmPayment() {
       })
       .eq("payment_id", paymentId);
   } else if (studentId) {
-    // CREATE new fee_payment for unpaid student
-    if (!feeTypeId) { alert("Select a fee type"); return; }
+     if (!feeTypeId) { alert("Select a fee type"); return; }
     if (!amount) { alert("Enter the payment amount"); return; }
-
-    await supabaseClient
+     await supabaseClient
       .from("fee_payments")
       .insert({
         student_id: studentId,
@@ -1086,18 +1013,13 @@ async function confirmPayment() {
         payment_method: method
       });
   }
-
-  bootstrap.Modal.getInstance(document.getElementById("recordPaymentModal")).hide();
+   bootstrap.Modal.getInstance(document.getElementById("recordPaymentModal")).hide();
   location.reload();
 }
-
-// =====================
-// UNPAID PAYMENTS (DASHBOARD)
-// =====================
-async function loadUnpaidPayments() {
+  // UNPAID PAYMENTS (DASHBOARD)
+ async function loadUnpaidPayments() {
   try {
-    // Get all students with enrollments
-    const { data: allStudents, error: sErr } = await supabaseClient
+     const { data: allStudents, error: sErr } = await supabaseClient
       .from("students")
       .select(`
         student_id,
@@ -1107,8 +1029,7 @@ async function loadUnpaidPayments() {
 
     if (sErr) { console.warn("Students query error:", sErr.message); return; }
 
-    // Get all paid fee_payments
-    const { data: paidPayments, error: pErr } = await supabaseClient
+     const { data: paidPayments, error: pErr } = await supabaseClient
       .from("fee_payments")
       .select("student_id")
       .eq("payment_status", "Paid");
@@ -1122,8 +1043,7 @@ async function loadUnpaidPayments() {
     );
 
     console.log("Unpaid students:", unpaid.length, unpaid.map(s => s.users?.full_name));
-
-    const tbody = document.getElementById("unpaidPayments");
+     const tbody = document.getElementById("unpaidPayments");
     tbody.innerHTML = "";
 
     if (!unpaid.length) {
@@ -1164,10 +1084,8 @@ function formatDateTime(dateStr) {
   });
 }
 
-// =====================
-// AUTO FILL CREATED BY
-// =====================
-function fillCreatedBy() {
+ // AUTO FILL CREATED BY
+ function fillCreatedBy() {
   const user = JSON.parse(sessionStorage.getItem("user"));
   if (!user) return;
 
@@ -1175,10 +1093,8 @@ function fillCreatedBy() {
   document.getElementById("createdByRole").value = roleName;
 }
 
-// =====================
-// LOAD ANNOUNCEMENTS
-// =====================
-let staffRoleMap = null;
+ // LOAD ANNOUNCEMENTS
+ let staffRoleMap = null;
 
 async function getStaffRoleMap() {
   if (staffRoleMap) return staffRoleMap;
@@ -1187,8 +1103,7 @@ async function getStaffRoleMap() {
   if (data) data.forEach(r => staffRoleMap[r.role_id] = r.role_name);
   return staffRoleMap;
 }
-
-async function loadAnnouncements() {
+ async function loadAnnouncements() {
   const search = document.getElementById("searchInput").value.toLowerCase();
   const status = document.getElementById("statusFilter").value;
   const roles = await getStaffRoleMap();
@@ -1207,9 +1122,7 @@ async function loadAnnouncements() {
     )
   `)
   .order("created_at", { ascending: false });
-
-
-  if (error) {
+   if (error) {
     console.error("Load announcements error:", error.message);
     return;
   }
@@ -1235,20 +1148,16 @@ async function loadAnnouncements() {
   renderList(filtered);
 }
 
-// =====================
-// RENDER STATS
-// =====================
-function renderStats(data) {
+ // RENDER STATS
+ function renderStats(data) {
   document.getElementById("statTotal").innerText = data.length;
   document.getElementById("statPublished").innerText = data.length;
   document.getElementById("statScheduled").innerText = 0;
   document.getElementById("statViews").innerText = 0;
 }
 
-// =====================
-// RENDER LIST
-// =====================
-function renderList(list) {
+ // RENDER LIST
+ function renderList(list) {
   const container = document.getElementById("announcementList");
   container.innerHTML = "";
 
@@ -1296,30 +1205,22 @@ function renderList(list) {
   });
 }
 
-// =====================
-// CREATE ANNOUNCEMENT (FIXED ✅)
-// =====================
-async function createAnnouncement() {
+  async function createAnnouncement() {
   const title = annTitle.value.trim();
   const message = annMessage.value.trim();
   const target = annTarget.value;
-
-  if (!title || !message) {
+   if (!title || !message) {
     alert("Please fill all fields");
     return;
   }
-
-  const user = JSON.parse(sessionStorage.getItem("user"));
+   const user = JSON.parse(sessionStorage.getItem("user"));
   if (!user || !user.user_id) {
     alert("Session expired. Please login again.");
     return;
   }
-
-  let query;
-
-  if (editingAnnouncementId) {
-    // ✅ UPDATE (EDIT)
-    query = supabaseClient
+   let query;
+   if (editingAnnouncementId) {
+     query = supabaseClient
       .from("announcements")
       .update({
         title,
@@ -1328,8 +1229,7 @@ async function createAnnouncement() {
       })
       .eq("announcement_id", editingAnnouncementId);
   } else {
-    // ✅ INSERT (NEW)
-    query = supabaseClient
+     query = supabaseClient
       .from("announcements")
       .insert({
         title,
@@ -1347,8 +1247,7 @@ async function createAnnouncement() {
     return;
   }
 
-  // reset
-  editingAnnouncementId = null;
+   editingAnnouncementId = null;
   annTitle.value = "";
   annMessage.value = "";
 
@@ -1362,10 +1261,8 @@ async function createAnnouncement() {
   loadAnnouncements();
 }
 
-// =====================
-// DELETE
-// =====================
-async function deleteAnnouncement(id) {
+ // DELETE
+ async function deleteAnnouncement(id) {
   if (!confirm("Delete this announcement?")) return;
 
   await supabaseClient
@@ -1393,10 +1290,8 @@ function openEditAnnouncement(id) {
   ).show();
 }
 
-// =====================
-// STUDENTS PAGE (read-only for staff)
-// =====================
-async function loadStudentStats() {
+ // STUDENTS PAGE (read-only for staff)
+ async function loadStudentStats() {
   const { data } = await supabaseClient
     .from("students")
     .select("status");
@@ -1407,8 +1302,7 @@ async function loadStudentStats() {
   document.getElementById("statGraduated").innerText = data.filter(s => s.status === "Graduated").length;
   document.getElementById("statInactive").innerText = data.filter(s => s.status === "Inactive").length;
 }
-
-async function loadStudents() {
+ async function loadStudents() {
   try {
     const searchTerm = (document.getElementById("searchInput")?.value || "").toLowerCase();
     const statusFilter = document.getElementById("statusFilter")?.value || "";
@@ -1477,8 +1371,7 @@ async function loadStudents() {
       `;
     });
 
-    // Attach search/filter listeners
-    const searchInput = document.getElementById("searchInput");
+     const searchInput = document.getElementById("searchInput");
     const statusFilterEl = document.getElementById("statusFilter");
     if (searchInput) {
       let timer;
@@ -1545,8 +1438,7 @@ async function saveStudent() {
   }
 
   if (studentId) {
-    // EDIT existing student
-    const { error: userError } = await supabaseClient
+     const { error: userError } = await supabaseClient
       .from("users")
       .update({ full_name: name, email, phone })
       .eq("user_id", userId);
@@ -1639,7 +1531,7 @@ async function confirmDeleteStudent() {
   alert("Student deleted successfully");
 }
 
-// ===================== PARENTS PAGE =====================
+// PARENTS PAGE  
 let _staffAllParents = [];
 let _staffEditingParentUserId = null;
 

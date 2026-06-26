@@ -1,7 +1,5 @@
-// =====================
-// AUTH & SESSION CHECK
-// =====================
-const role = (sessionStorage.getItem("userRole") || "").toLowerCase();
+ // AUTH & SESSION CHECK
+ const role = (sessionStorage.getItem("userRole") || "").toLowerCase();
 const user = JSON.parse(sessionStorage.getItem("user"));
 
 console.log("Current Role:", role);
@@ -30,23 +28,14 @@ if (page === "attendance.html") {
 if (page === "announcements.html") {
   document.addEventListener("DOMContentLoaded", initStudentAnnouncements);
 }
-
-
-
-
-// =====================
-// INIT
-// =====================
-document.addEventListener("DOMContentLoaded", async () => {
+ document.addEventListener("DOMContentLoaded", async () => {
   await ensureUserFullName();
   showGreeting();
   loadStats();
 });
 
-// =====================
-// GREETING + FULL_NAME FETCH
-// =====================
-async function ensureUserFullName() {
+ // GREETING + FULL_NAME FETCH
+ async function ensureUserFullName() {
   if (user.full_name && user.full_name !== 'User') return;
   const { data } = await supabaseClient
     .from("users")
@@ -74,16 +63,13 @@ function showGreeting() {
   el.innerText = `${greet}, ${user.full_name || "Student"}!`;
 }
 
-// =====================
-// STATS (REAL DB)
-// =====================
-async function loadStats() {
+  async function loadStats() {
   const elClasses = document.getElementById("statClasses");
   const elAttendance = document.getElementById("statAttendance");
   const elGPA = document.getElementById("statGPA");
   const elSubjects = document.getElementById("statSubjects");
 
-  // 1) Get student_id
+  // Get student_id
   const { data: student } = await supabaseClient
     .from("students")
     .select("student_id")
@@ -98,7 +84,7 @@ async function loadStats() {
     return;
   }
 
-  // 2) Active enrollment
+  //  Active enrollment
   const { data: enrollment } = await supabaseClient
     .from("enrollments")
     .select("class_id, academic_year_id, enrollment_id, section_id")
@@ -113,15 +99,13 @@ async function loadStats() {
     if (elSubjects) elSubjects.innerText = "0";
     return;
   }
-
-  // 3) Classes today (count from schedules table)
+   // Classes today (count from schedules table)
   const todayName = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()];
   const { data: csList } = await supabaseClient
     .from("class_subjects")
     .select("class_subject_id")
     .eq("class_id", enrollment.class_id);
-
-  const csIds = (csList || []).map(cs => cs.class_subject_id);
+   const csIds = (csList || []).map(cs => cs.class_subject_id);
   let classCount = 0;
   if (csIds.length) {
     const { data: todaySched } = await supabaseClient
@@ -138,22 +122,19 @@ async function loadStats() {
       ? `You have ${classCount} class${classCount > 1 ? "es" : ""} today.`
       : "No classes scheduled for today.";
   }
-
-  // 4) Attendance rate
+   //  Attendance rate
   const { data: attendanceRecs } = await supabaseClient
     .from("attendance")
     .select("status")
     .eq("student_id", student.student_id);
-
-  if (attendanceRecs && attendanceRecs.length > 0) {
+   if (attendanceRecs && attendanceRecs.length > 0) {
     const present = attendanceRecs.filter(r => r.status === "Present" || r.status === "Late").length;
     const rate = Math.round((present / attendanceRecs.length) * 100);
     if (elAttendance) elAttendance.innerText = `${rate}%`;
   } else {
     if (elAttendance) elAttendance.innerText = "—";
   }
-
-  // 5) GPA from exam_results (average all scores)
+   //  GPA from exam_results (average all scores)
   const { data: results } = await supabaseClient
     .from("exam_results")
     .select("score, subject_id, exam_id")
@@ -178,33 +159,24 @@ async function loadStats() {
     if (elGPA) elGPA.innerText = "—";
   }
 
-  // 6) Subjects count from enrollment_subjects
+  // Subjects count from enrollment_subjects
   const { data: subjEnroll } = await supabaseClient
     .from("enrollment_subjects")
     .select("subject_id")
     .eq("enrollment_id", enrollment.enrollment_id);
   if (elSubjects) elSubjects.innerText = subjEnroll?.length || 0;
 
-  // 7) Load exam countdown
-  loadExamCountdown(enrollment.class_id);
-
-  // 8) Load dashboard weekly schedule
-  loadDashboardSchedule(enrollment.class_id, enrollment.section_id);
-
-  // 9) Load academic standing
-  loadAcademicStanding(student.student_id);
+   loadExamCountdown(enrollment.class_id);
+    loadDashboardSchedule(enrollment.class_id, enrollment.section_id);
+   loadAcademicStanding(student.student_id);
 }
-
-// =====================
-// EXAM COUNTDOWN (REAL)
-// =====================
-async function loadExamCountdown(classId) {
+  // EXAM COUNTDOWN (REAL)
+ async function loadExamCountdown(classId) {
   const timer = document.getElementById("countdownTimer");
   const titleEl = document.getElementById("examTitle");
   const dateEl = document.getElementById("examDate");
   if (!timer) return;
-
-  const today = new Date().toISOString().split("T")[0];
+   const today = new Date().toISOString().split("T")[0];
   const { data: exams } = await supabaseClient
     .from("exams")
     .select("exam_id, exam_name, start_date, subject_id")
@@ -212,32 +184,26 @@ async function loadExamCountdown(classId) {
     .gte("start_date", today)
     .order("start_date", { ascending: true })
     .limit(1);
-
-  if (!exams || exams.length === 0) {
+   if (!exams || exams.length === 0) {
     if (titleEl) titleEl.innerText = "No upcoming exams";
     if (dateEl) dateEl.innerText = "—";
     timer.innerText = "—";
     return;
   }
-
-  const exam = exams[0];
-
-  // Get subject name
+   const exam = exams[0];
+   // Get subject name
   const { data: subj } = await supabaseClient
     .from("subjects")
     .select("subject_name")
     .eq("subject_id", exam.subject_id)
     .single();
-
-  const subjectName = subj?.subject_name || exam.exam_name || "Exam";
+   const subjectName = subj?.subject_name || exam.exam_name || "Exam";
   const examDate = new Date(exam.start_date);
-
-  if (titleEl) titleEl.innerText = subjectName;
+   if (titleEl) titleEl.innerText = subjectName;
   if (dateEl) dateEl.innerText = examDate.toLocaleDateString(undefined, {
     month: "long", day: "numeric", year: "numeric"
   });
-
-  // Countdown interval
+   // Countdown interval
   setInterval(() => {
     const now = new Date();
     const diff = examDate - now;
@@ -246,8 +212,7 @@ async function loadExamCountdown(classId) {
       timer.innerText = "00 : 00 : 00 : 00";
       return;
     }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+     const days = Math.floor(diff / (1000 * 60 * 60 * 24));
     const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
     const mins = Math.floor((diff / (1000 * 60)) % 60);
     const secs = Math.floor((diff / 1000) % 60);
@@ -257,10 +222,8 @@ async function loadExamCountdown(classId) {
   }, 1000);
 }
 
-// =====================
-// DASHBOARD WEEKLY SCHEDULE
-// =====================
-async function loadDashboardSchedule(classId, sectionId) {
+ // DASHBOARD WEEKLY SCHEDULE
+ async function loadDashboardSchedule(classId, sectionId) {
   const container = document.getElementById("weeklySchedule");
   if (!container) return;
 
@@ -354,10 +317,8 @@ async function loadDashboardSchedule(classId, sectionId) {
   container.appendChild(table);
 }
 
-// =====================
-// ACADEMIC STANDING
-// =====================
-async function loadAcademicStanding(studentId) {
+ // ACADEMIC STANDING
+ async function loadAcademicStanding(studentId) {
   const container = document.getElementById("academicStanding");
   if (!container) return;
 
@@ -409,10 +370,8 @@ async function loadAcademicStanding(studentId) {
       </div>
     `;
   });
-
-  const overallAvg = Math.round(overallTotal / Object.keys(subjectScores).length);
-  // Insert overall average at the top
-  const overallHtml = `
+   const overallAvg = Math.round(overallTotal / Object.keys(subjectScores).length);
+   const overallHtml = `
     <div class="progress-item">
       <span><strong>Overall Average</strong></span>
       <div class="progress">
@@ -422,39 +381,29 @@ async function loadAcademicStanding(studentId) {
   `;
   container.innerHTML = overallHtml + container.innerHTML;
 }
-
-// =====================
-// STUDENT WEEKLY SCHEDULE
-// =====================
-
-function initStudentSchedule() {
+  // STUDENT WEEKLY SCHEDULE
+ function initStudentSchedule() {
   currentWeekStart = startOfWeek(new Date());
   showStudentName();
   loadWeeklySchedule();
-
-  document.getElementById("prevWeek").onclick = () => {
+   document.getElementById("prevWeek").onclick = () => {
     currentWeekStart.setDate(currentWeekStart.getDate() - 7);
     loadWeeklySchedule();
   };
-
-  document.getElementById("nextWeek").onclick = () => {
+   document.getElementById("nextWeek").onclick = () => {
     currentWeekStart.setDate(currentWeekStart.getDate() + 7);
     loadWeeklySchedule();
   };
 }
 
-// =====================
-// STUDENT NAME
-// =====================
-function showStudentName() {
+ // STUDENT NAME
+ function showStudentName() {
   const el = document.getElementById("studentName");
   if (el) el.innerText = `${user.full_name || "Student"} – My Schedule`;
 }
 
-// =====================
-// LOAD WEEKLY SCHEDULE
-// =====================
-async function loadWeeklySchedule() {
+ // LOAD WEEKLY SCHEDULE
+ async function loadWeeklySchedule() {
   const body = document.getElementById("scheduleBody");
   body.innerHTML = "";
 
@@ -464,7 +413,7 @@ async function loadWeeklySchedule() {
   document.getElementById("weekRange").innerText =
     `${formatDate(currentWeekStart)} – ${formatDate(weekEnd)}`;
 
-  // 1️⃣ student_id
+  //  student_id
   const { data: student } = await supabaseClient
     .from("students")
     .select("student_id")
@@ -476,8 +425,7 @@ async function loadWeeklySchedule() {
     return;
   }
 
-  // 2️⃣ enrollment
-  const { data: enrollment } = await supabaseClient
+   const { data: enrollment } = await supabaseClient
     .from("enrollments")
     .select("class_id, academic_year_id, enrollment_id")
     .eq("student_id", student.student_id)
@@ -489,8 +437,7 @@ async function loadWeeklySchedule() {
     return;
   }
 
-  // academic year dates
-  const { data: year } = await supabaseClient
+   const { data: year } = await supabaseClient
     .from("academic_years")
     .select("start_date, end_date")
     .eq("academic_year_id", enrollment.academic_year_id)
@@ -499,8 +446,7 @@ async function loadWeeklySchedule() {
   document.getElementById("classStart").innerText = year.start_date;
   document.getElementById("classEnd").innerText = year.end_date;
 
-  // 3️⃣ get all class_subject_ids for this class
-  const { data: classSubjects } = await supabaseClient
+   const { data: classSubjects } = await supabaseClient
     .from("class_subjects")
     .select("class_subject_id, subject_id")
     .eq("class_id", enrollment.class_id);
@@ -508,16 +454,14 @@ async function loadWeeklySchedule() {
   const csIds = (classSubjects || []).map(cs => cs.class_subject_id);
   const subIds = [...new Set((classSubjects || []).map(cs => cs.subject_id).filter(Boolean))];
 
-  // 4️⃣ schedule from schedules table
-  const dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+   const dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const { data: schedules } = await supabaseClient
     .from("schedules")
     .select("class_subject_id, day_of_week, start_time, end_time, room_name")
     .in("class_subject_id", csIds)
     .order("start_time", { ascending: true });
 
-  // 5️⃣ subject names
-  const { data: subjectsData } = await supabaseClient
+   const { data: subjectsData } = await supabaseClient
     .from("subjects")
     .select("subject_id, subject_name")
     .in("subject_id", subIds.length ? subIds : [0]);
@@ -525,8 +469,7 @@ async function loadWeeklySchedule() {
   const subNameMap = {};
   (subjectsData || []).forEach(s => { subNameMap[s.subject_id] = s.subject_name; });
 
-  // Build maps
-  const csSubjectMap = {};
+   const csSubjectMap = {};
   const csSubjectIdMap = {};
   (classSubjects || []).forEach(cs => {
     csSubjectMap[cs.class_subject_id] = subNameMap[cs.subject_id] || "Subject";
@@ -538,8 +481,7 @@ async function loadWeeklySchedule() {
     return;
   }
 
-  // 6️⃣ exams (fix column name: teacher stores start_date, not exam_date)
-  const { data: exams } = await supabaseClient
+   const { data: exams } = await supabaseClient
     .from("exams")
     .select("start_date, subject_id")
     .eq("class_id", enrollment.class_id)
@@ -549,10 +491,8 @@ async function loadWeeklySchedule() {
   renderSchedule(body, schedules, csSubjectMap, csSubjectIdMap, exams);
 }
 
-// =====================
-// RENDER TABLE
-// =====================
-function renderSchedule(body, schedules, csSubjectMap, csSubjectIdMap, exams) {
+ // RENDER TABLE
+ function renderSchedule(body, schedules, csSubjectMap, csSubjectIdMap, exams) {
   const dayNames = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   const times = [...new Set((schedules || []).map(s => `${s.start_time}-${s.end_time}`))];
   const normDay = d => (d || '').trim().toLowerCase();
@@ -575,18 +515,15 @@ function renderSchedule(body, schedules, csSubjectMap, csSubjectIdMap, exams) {
         tr.innerHTML += `<td></td>`;
         continue;
       }
-
-      const subId = csSubjectIdMap[match.class_subject_id];
+       const subId = csSubjectIdMap[match.class_subject_id];
       const isExam = (exams || []).some(e =>
         new Date(e.start_date).toDateString() === cellDate.toDateString() &&
         e.subject_id === subId
       );
-
-      const subjectName = csSubjectMap[match.class_subject_id] || "Subject";
+       const subjectName = csSubjectMap[match.class_subject_id] || "Subject";
       const timeStr = `${(match.start_time || "").slice(0, 5)} – ${(match.end_time || "").slice(0, 5)}`;
       const room = match.room_name || "";
-
-      tr.innerHTML += `
+       tr.innerHTML += `
         <td class="schedule-cell ${isExam ? "exam-day" : ""}">
           <div class="schedule-card">
             <div class="sched-subject">${subjectName}</div>
@@ -596,15 +533,11 @@ function renderSchedule(body, schedules, csSubjectMap, csSubjectIdMap, exams) {
         </td>
       `;
     }
-
-    body.appendChild(tr);
+     body.appendChild(tr);
   });
 }
-
-// =====================
-// HELPERS
-// =====================
-function startOfWeek(date) {
+ // HELPERS
+ function startOfWeek(date) {
   const d = new Date(date);
   const day = d.getDay() || 7;
   d.setDate(d.getDate() - day + 1);
@@ -615,10 +548,8 @@ function startOfWeek(date) {
 function formatDate(d) {
   return d.toLocaleDateString(undefined, { month: "short", day: "numeric" });
 }
-// =====================
-// STUDENT GRADES PAGE
-// =====================
-function getGradeClass(grade) {
+ // STUDENT GRADES PAGE
+ function getGradeClass(grade) {
   const map = {
     "A+": "grade-aplus", "A": "grade-a", "A-": "grade-aminus",
     "B+": "grade-bplus", "B": "grade-b", "B-": "grade-bminus",
@@ -646,17 +577,14 @@ function initStudentGrades() {
   loadStudentGrades();
 }
 
-// =====================
-// LOAD GRADES
-// =====================
-async function loadStudentGrades() {
+ // LOAD GRADES
+  async function loadStudentGrades() {
   const container = document.getElementById("gradeList");
   if (!container) return;
 
   container.innerHTML = "";
 
-  // 1️⃣ Get student_id
-  const { data: student } = await supabaseClient
+   const { data: student } = await supabaseClient
     .from("students")
     .select("student_id")
     .eq("user_id", user.user_id)
@@ -667,8 +595,7 @@ async function loadStudentGrades() {
     return;
   }
 
-  // 2️⃣ Active enrollment
-  const { data: enrollment } = await supabaseClient
+   const { data: enrollment } = await supabaseClient
     .from("enrollments")
     .select("academic_year_id, enrollment_id")
     .eq("student_id", student.student_id)
@@ -679,8 +606,7 @@ async function loadStudentGrades() {
     container.innerHTML = `<div class="text-muted">No active enrollment</div>`;
     return;
   }
-
-  // Academic year info
+   // Academic year info
   const { data: year } = await supabaseClient
     .from("academic_years")
     .select("year_name")
@@ -690,8 +616,7 @@ async function loadStudentGrades() {
   document.getElementById("academicYearText").innerText =
     `Academic Year ${year.year_name}`;
 
-  // 3️⃣ Exam results — join with exams table to get exam type by name
-  const { data: results } = await supabaseClient
+   const { data: results } = await supabaseClient
     .from("exam_results")
     .select(`
       score,
@@ -705,14 +630,11 @@ async function loadStudentGrades() {
     container.innerHTML = `<div class="text-muted">No grades available</div>`;
     return;
   }
-
-  // Get exam names to determine Midterm vs Final
-  const examIds = [...new Set(results.map(r => r.exam_id).filter(Boolean))];
+   const examIds = [...new Set(results.map(r => r.exam_id).filter(Boolean))];
   const { data: exams } = examIds.length
     ? await supabaseClient.from("exams").select("exam_id, exam_name").in("exam_id", examIds)
     : { data: [] };
-
-  const examTypeMap = {};
+   const examTypeMap = {};
   (exams || []).forEach(e => {
     const name = e.exam_name?.toLowerCase() || "";
     if (name.includes("midterm") || name.includes("mid-term") || name.includes("mid term")) {
@@ -721,11 +643,8 @@ async function loadStudentGrades() {
       examTypeMap[e.exam_id] = "Final";
     }
   });
-
-  // Group by subject
-  const subjects = {};
-
-  results.forEach(r => {
+   const subjects = {};
+   results.forEach(r => {
     const name = r.subjects?.subject_name || "Unknown";
     if (!subjects[name]) {
       subjects[name] = { midterm: null, final: null };
@@ -734,8 +653,7 @@ async function loadStudentGrades() {
     if (type === "Midterm") subjects[name].midterm = r.score;
     if (type === "Final") subjects[name].final = r.score;
   });
-
-  // Stats
+   // Stats
   let total = 0;
   let highest = 0;
   let count = 0;
@@ -745,12 +663,10 @@ async function loadStudentGrades() {
     const fin = data.final ?? 0;
     const avg = Math.round((mid + fin) / 2);
     const grade = scoreToGrade(avg);
-
-    highest = Math.max(highest, avg);
+     highest = Math.max(highest, avg);
     total += avg;
     count++;
-
-    container.innerHTML += `
+     container.innerHTML += `
       <div class="subject-grade">
         <div>
           <h6>${subject}</h6>
@@ -765,23 +681,18 @@ async function loadStudentGrades() {
       </div>
     `;
   });
-
-  // Summary
-  const overall = Math.round(total / count);
+   const overall = Math.round(total / count);
   const overallGrade = scoreToGrade(overall);
   document.getElementById("overallAverage").innerHTML = `${overall}% <span class="grade-badge ${getGradeClass(overallGrade)}" style="vertical-align:middle;margin-left:6px">${overallGrade}</span>`;
   document.getElementById("highestGrade").innerText = `${highest}%`;
   document.getElementById("subjectCount").innerText = count;
 
-  // GPA (simple mapping)
-  const gpa = (overall / 25).toFixed(2);
+   const gpa = (overall / 25).toFixed(2);
   document.getElementById("gpaValue").innerText = gpa;
 }
 
-// =====================
-// STUDENT ATTENDANCE OVERVIEW
-// =====================
-
+ // STUDENT ATTENDANCE OVERVIEW
+ 
 function initStudentAttendance() {
   loadAttendanceOverview();
 
@@ -795,11 +706,8 @@ function initStudentAttendance() {
     loadAttendanceOverview();
   };
 }
-
-// =====================
-// LOAD ATTENDANCE
-// =====================
-async function loadAttendanceOverview() {
+ // LOAD ATTENDANCE
+ async function loadAttendanceOverview() {
   const cal = document.getElementById("calendarDays");
   cal.innerHTML = "";
 
@@ -808,9 +716,7 @@ async function loadAttendanceOverview() {
     month: "long",
     year: "numeric"
   });
-
-  // 1️⃣ student_id
-  const { data: student } = await supabaseClient
+    const { data: student } = await supabaseClient
     .from("students")
     .select("student_id")
     .eq("user_id", user.user_id)
@@ -818,46 +724,36 @@ async function loadAttendanceOverview() {
 
   if (!student) return;
 
-  // 2️⃣ enrollment → academic year
-  const { data: enrollment } = await supabaseClient
+   const { data: enrollment } = await supabaseClient
     .from("enrollments")
     .select("academic_year_id, enrollment_id")
     .eq("student_id", student.student_id)
     .in("status", ["Active", "Approved", "Studying"])
     .maybeSingle();
-
-  if (!enrollment) return;
-
-  const { data: year } = await supabaseClient
+    if (!enrollment) return;
+   const { data: year } = await supabaseClient
     .from("academic_years")
     .select("year_name")
     .eq("academic_year_id", enrollment.academic_year_id)
     .single();
-
-  document.getElementById("attendanceTerm").innerText =
+   document.getElementById("attendanceTerm").innerText =
     `Academic Year ${year.year_name}`;
 
-  // 3️⃣ month range
-  const start = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
+   const start = new Date(currentMonth.getFullYear(), currentMonth.getMonth(), 1);
   const end = new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 0);
-
-  // 4️⃣ attendance records
-  const { data: records } = await supabaseClient
+     const { data: records } = await supabaseClient
     .from("attendance")
     .select("attendance_date, status")
     .eq("student_id", student.student_id)
     .gte("attendance_date", start.toISOString().split("T")[0])
     .lte("attendance_date", end.toISOString().split("T")[0]);
-
-  // Summary
+   // Summary
   const present = records.filter(r => r.status === "Present" || r.status === "Late").length;
   const absent = records.filter(r => r.status === "Absent").length;
   const late = records.filter(r => r.status === "Late").length;
-
-  const total = records.length || 1;
+   const total = records.length || 1;
   const rate = Math.round((present / total) * 100);
-
-  document.getElementById("attPresent").innerText = present;
+   document.getElementById("attPresent").innerText = present;
   document.getElementById("attAbsent").innerText = absent;
   document.getElementById("attLate").innerText = late;
   document.getElementById("attRate").innerText = `${rate}%`;
@@ -865,29 +761,23 @@ async function loadAttendanceOverview() {
   renderCalendar(start, records);
 }
 
-// =====================
-// RENDER CALENDAR
-// =====================
-function renderCalendar(start, records) {
+ // RENDER CALENDAR
+ function renderCalendar(start, records) {
   const cal = document.getElementById("calendarDays");
   cal.innerHTML = "";
-
-  const firstDay = start.getDay();
+   const firstDay = start.getDay();
   const daysInMonth = new Date(start.getFullYear(), start.getMonth() + 1, 0).getDate();
-
-  for (let i = 0; i < firstDay; i++) {
+   for (let i = 0; i < firstDay; i++) {
     cal.innerHTML += `<div class="calendar-cell empty"></div>`;
   }
-
-  for (let d = 1; d <= daysInMonth; d++) {
+   for (let d = 1; d <= daysInMonth; d++) {
     const dateStr = `${start.getFullYear()}-${String(start.getMonth()+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
     const rec = records.find(r => r.attendance_date === dateStr);
 
     const cls = rec
       ? rec.status.toLowerCase()
       : "";
-
-    cal.innerHTML += `
+     cal.innerHTML += `
       <div class="calendar-cell ${cls}"
         onclick="showDayDetail('${dateStr}','${rec?.status || "No record"}')">
         ${d}
@@ -895,37 +785,25 @@ function renderCalendar(start, records) {
     `;
   }
 }
-
-// =====================
-// DAY DETAIL
-// =====================
-function showDayDetail(date, status) {
+ // DAY DETAIL
+ function showDayDetail(date, status) {
   document.getElementById("dayDetail").innerText =
     `${date}: ${status}`;
 }
-
-// =====================
-// STUDENT ANNOUNCEMENTS
-// =====================
-function initStudentAnnouncements() {
+ // STUDENT ANNOUNCEMENTS
+ function initStudentAnnouncements() {
   loadStudentAnnouncements();
 
   document.getElementById("announcementSearch")?.addEventListener("input", e => {
     filterAnnouncements(e.target.value);
   });
 }
-
-// =====================
-// LOAD ANNOUNCEMENTS
-// =====================
-async function loadStudentAnnouncements() {
+ // LOAD ANNOUNCEMENTS
+ async function loadStudentAnnouncements() {
   const list = document.getElementById("announcementList");
   if (!list) return;
-
-  list.innerHTML = "";
-
-  // Fetch announcements + users separately to avoid join issues
-  const [annRes, usersRes, rolesRes] = await Promise.all([
+   list.innerHTML = "";
+   const [annRes, usersRes, rolesRes] = await Promise.all([
     supabaseClient
       .from("announcements")
       .select("announcement_id, title, message, created_at, created_by, target_role")
@@ -933,53 +811,38 @@ async function loadStudentAnnouncements() {
     supabaseClient.from("users").select("user_id, full_name, role_id"),
     supabaseClient.from("roles").select("role_id, role_name")
   ]);
-
-  if (annRes.error || !annRes.data) {
+   if (annRes.error || !annRes.data) {
     list.innerHTML = `<div class="text-muted">No announcements available</div>`;
     console.error(annRes.error);
     return;
   }
-
-  const roleMap = {};
+   const roleMap = {};
   if (rolesRes.data) rolesRes.data.forEach(r => roleMap[r.role_id] = r.role_name);
-
-  const userMap = {};
+   const userMap = {};
   if (usersRes.data) usersRes.data.forEach(u => userMap[u.user_id] = u.full_name);
-
-  // Filter for student-targeted announcements
-  let announcements = annRes.data.filter(a =>
+    let announcements = annRes.data.filter(a =>
     a.target_role === "Student" || a.target_role === "All"
   );
-
-  // Attach user info
-  announcements.forEach(a => {
+   announcements.forEach(a => {
     const u = usersRes.data?.find(u => u.user_id === a.created_by);
     a._creatorName = u?.full_name || "Unknown";
     a._creatorRole = u ? (roleMap[u.role_id] || "") : "";
   });
-
-  if (!announcements.length) {
+   if (!announcements.length) {
     list.innerHTML = `<div class="text-muted">No announcements available</div>`;
     return;
   }
-
-  window._studentAnnouncements = announcements;
-
-  renderAnnouncements(announcements);
+   window._studentAnnouncements = announcements;
+   renderAnnouncements(announcements);
 }
-
-// =====================
-// RENDER
-// =====================
-function renderAnnouncements(items) {
+ // RENDER
+ function renderAnnouncements(items) {
   const list = document.getElementById("announcementList");
   list.innerHTML = "";
-
-  items.forEach(a => {
+   items.forEach(a => {
     const creator = a._creatorName || "Unknown";
     const role = a._creatorRole || "";
-
-    list.innerHTML += `
+     list.innerHTML += `
       <div class="announcement-card">
         <div class="announcement-header">
           <span class="badge ${getCategoryBadge(a.category)}">
@@ -992,31 +855,23 @@ function renderAnnouncements(items) {
 
         <h6>${a.title}</h6>
         <p>${a.message || ""}</p>
-
-        <small class="text-muted">
+         <small class="text-muted">
           Created by ${creator}${role ? ` (${role})` : ""}
         </small>
       </div>
     `;
   });
 }
-
-// =====================
-// FILTER
-// =====================
-function filterAnnouncements(keyword) {
+ // FILTER
+  function filterAnnouncements(keyword) {
   const filtered = window._studentAnnouncements.filter(a =>
     (a.title || "").toLowerCase().includes(keyword.toLowerCase()) ||
     (a.message || "").toLowerCase().includes(keyword.toLowerCase())
   );
-
-  renderAnnouncements(filtered);
+   renderAnnouncements(filtered);
 }
-
-// =====================
-// HELPERS
-// =====================
-function getCategoryBadge(category) {
+ // HELPERS
+ function getCategoryBadge(category) {
   switch (category) {
     case "Academic":
       return "bg-primary-subtle text-primary";
@@ -1026,8 +881,7 @@ function getCategoryBadge(category) {
       return "bg-secondary-subtle text-secondary";
   }
 }
-
-function formatDate(date) {
+ function formatDate(date) {
   return new Date(date).toLocaleDateString(undefined, {
     month: "short",
     day: "numeric"
