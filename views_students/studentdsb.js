@@ -1,3 +1,4 @@
+// student auth start
 // =====================
 // AUTH & SESSION CHECK
 // =====================
@@ -30,10 +31,9 @@ if (page === "attendance.html") {
 if (page === "announcements.html") {
   document.addEventListener("DOMContentLoaded", initStudentAnnouncements);
 }
+// student auth finish
 
-
-
-
+// student dashboard start
 // =====================
 // INIT
 // =====================
@@ -423,6 +423,9 @@ async function loadAcademicStanding(studentId) {
   container.innerHTML = overallHtml + container.innerHTML;
 }
 
+// student dashboard finish
+
+// student my schedule start
 // =====================
 // STUDENT WEEKLY SCHEDULE
 // =====================
@@ -642,6 +645,9 @@ function scoreToGrade(score) {
   return "F";
 }
 
+// student my schedule finish
+
+// student grades start
 function initStudentGrades() {
   loadStudentGrades();
 }
@@ -778,6 +784,9 @@ async function loadStudentGrades() {
   document.getElementById("gpaValue").innerText = gpa;
 }
 
+// student grades finish
+
+// student attendance start
 // =====================
 // STUDENT ATTENDANCE OVERVIEW
 // =====================
@@ -904,6 +913,9 @@ function showDayDetail(date, status) {
     `${date}: ${status}`;
 }
 
+// student attendance finish
+
+// student announcements start
 // =====================
 // STUDENT ANNOUNCEMENTS
 // =====================
@@ -1033,4 +1045,5 @@ function formatDate(date) {
     day: "numeric"
   });
 }
+// student announcements finish
 ``

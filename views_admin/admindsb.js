@@ -41,6 +41,7 @@ if (!role || role !== "admin") {
         initializeDashboard();
     }
 }
+// admin dashboard start
 
 
 async function initializeDashboard() {
@@ -176,7 +177,7 @@ async function fetchSystemActivity() {
     }
 }
 
- async function initializeUserManagement() {
+async function initializeUserManagement() {
     if (!window.supabaseClient) {
         console.error("Supabase client not found. Make sure ../login/supabase.js is loaded.");
         return;
@@ -208,6 +209,7 @@ const attendanceState = {
     pageSize: 20,
 };
 
+// admin attendance start
 async function initializeAttendance() {
     if (!window.supabaseClient) {
         console.error("Supabase client not found.");
@@ -525,12 +527,14 @@ function attachAttendanceListeners() {
         });
     }
 }
+// admin attendance finish
 
 function escapeHtml(str) {
     if (!str) return '';
     return String(str).replace(/[&<>"']/g, (s) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[s]);
 }
 
+// admin financial reports start
 function setFinancialDateRange(range) {
     const { start, end } = getFinancialRangeDates(range);
     financialState.activeRange = range;
@@ -890,7 +894,9 @@ function exportFinancialCSV() {
     document.body.removeChild(anchor);
     URL.revokeObjectURL(url);
 }
+// admin financial reports finish
 
+// admin user management start
  async function fetchUserManagementStats() {
     try {
         const [totalRes, studentsRes, teachersRes, activeRes] = await Promise.all([
@@ -1277,7 +1283,9 @@ function attachUserManagementEventListeners() {
         console.error('Error attaching event listeners:', error);
     }
 }
+// admin user management finish
 
+// admin academic settings start
 // ===============================
 // ACADEMIC SETTINGS: Tabs + Supabase data
 // ===============================
@@ -1976,7 +1984,9 @@ async function deleteGrade(id) {
         });
     }
 }
+// admin academic settings finish
 
+// admin exam management start
 function initializeExamPage() {
      const examModalElement = document.getElementById('examModal');
     const examModal = examModalElement ? new bootstrap.Modal(examModalElement, { backdrop: 'static', keyboard: false }) : null;
@@ -2478,7 +2488,9 @@ if (timetableContainer) {
             modal.addEventListener('click', (e) => { if (e.target === modal) toggleModal(false); });
         }
     }
+// admin exam management finish
 
+// admin announcements start
 // ============================================================
 // ANNOUNCEMENTS MANAGEMENT
 // ============================================================
@@ -2713,7 +2725,9 @@ if (announcementsTableBody) {
 
     loadAnnouncements();
 }
+// admin announcements finish
 
+// admin system logs start
 // ============================================================
 // SYSTEM LOGS
 // ============================================================
@@ -2903,7 +2917,9 @@ if (systemLogsTableBody) {
 
     loadLogs();
 }
+// admin system logs finish
 
+// admin students start
 // ===========================
 // STUDENTS PAGE
 // ===========================
@@ -3281,7 +3297,10 @@ async function linkParentToStudent() {
     document.getElementById("parentSelect").value = "";
     await renderLinkedParents(studentId);
 }
+// admin parents finish
+// admin students finish
 
+// admin parents start
 // ===================== PARENTS PAGE =====================
 async function initializeParentsPage() {
     await loadParentsPage();

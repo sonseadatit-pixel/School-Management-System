@@ -1,3 +1,4 @@
+// parent auth start
 //=========//
 // do not delete this the  //
 
@@ -22,6 +23,9 @@ const headers = {
     "Content-Type": "application/json"
 };
 
+// parent auth finish
+
+// parent page router start
 // ====== PAGE DETECTION ====== //
 // Detect which page is loaded and run appropriate logic
 
@@ -44,6 +48,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 });
 
+// parent page router finish
+
+// parent dashboard start
 // ============================================================ //
 // ====== PARENT DASHBOARD (index.html) LOGIC ====== //
 // ============================================================ //
@@ -268,6 +275,9 @@ function showEmptyState(message) {
     }
 }
 
+// parent dashboard finish
+
+// parent children list start
 // ============================================================ //
 // ====== CHILDREN LIST PAGE (children_list.html) LOGIC ====== //
 // ============================================================ //
@@ -566,6 +576,9 @@ function showChildrenListEmpty(message) {
     }
 }
 
+// parent children list finish
+
+// parent shared functions start
 // ============================================================ //
 // ====== SHARED DATA FETCHING FUNCTIONS ====== //
 // ============================================================ //
@@ -771,6 +784,9 @@ function getGradeColor(score) {
     return "bg-danger";
 }
 
+// parent shared functions finish
+
+// parent attendance start
 // ============================================================ //
 // ====== ATTENDANCE PAGE (attendance.html) LOGIC ====== //
 // ============================================================ //
@@ -996,6 +1012,9 @@ function showAttendanceEmpty(message) {
     }
 }
 
+// parent attendance finish
+
+// parent report card start
 // ============================================================ //
 // ====== REPORT CARD PAGE (report_card.html) LOGIC ====== //
 // ============================================================ //
@@ -1365,6 +1384,9 @@ function showReportCardEmpty(message) {
     }
 }
 
+// parent report card finish
+
+// parent fee payments start
 // ============================================================ //
 // ====== FEE PAYMENTS PAGE (fee_payments.html) LOGIC ====== //
 // ============================================================ //
@@ -1613,3 +1635,4 @@ function showFeePageEmpty(message) {
         if (p) p.textContent = message;
     }
 }
+// parent fee payments finish

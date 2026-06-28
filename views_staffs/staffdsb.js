@@ -22,6 +22,7 @@ async function getStudentRoleId() {
   return _studentRoleId;
 }
 
+// staff auth start
  // AUTH / ROLE CHECK
  const role = (sessionStorage.getItem("userRole") || "").toLowerCase();
 console.log("Current Role:", role);
@@ -32,7 +33,9 @@ if (role !== "staff") {
 }
 
 console.log("Staff dashboard loaded");
+// staff auth finish
 
+// staff dashboard start
 const page = window.location.pathname.split('/').pop() || 'index.html';
 
 document.addEventListener("DOMContentLoaded", async () => {
@@ -242,6 +245,9 @@ async function rejectEnrollment(id) {
   loadPendingEnrollments();
 }
 
+// staff dashboard finish
+
+// staff enrollment start
 // =====================
 // LOAD STATS (Enrollment)
 // =====================
@@ -863,6 +869,9 @@ async function loadDropdowns() {
 }
 
 
+// staff enrollment finish
+
+// staff fee collection start
 //Fee Collection page
 let selectedPaymentId = null;
 
@@ -1164,17 +1173,9 @@ function formatDateTime(dateStr) {
   });
 }
 
-// =====================
-// AUTO FILL CREATED BY
-// =====================
-function fillCreatedBy() {
-  const user = JSON.parse(sessionStorage.getItem("user"));
-  if (!user) return;
+// staff fee collection finish
 
-  const roleName = user.role_name || "Staff";
-  document.getElementById("createdByRole").value = roleName;
-}
-
+// staff announcements start
 // =====================
 // LOAD ANNOUNCEMENTS
 // =====================
@@ -1393,6 +1394,9 @@ function openEditAnnouncement(id) {
   ).show();
 }
 
+// staff announcements finish
+
+// staff students start
 // =====================
 // STUDENTS PAGE (read-only for staff)
 // =====================
@@ -1639,6 +1643,9 @@ async function confirmDeleteStudent() {
   alert("Student deleted successfully");
 }
 
+// staff students finish
+
+// staff parents start
 // ===================== PARENTS PAGE =====================
 let _staffAllParents = [];
 let _staffEditingParentUserId = null;
@@ -1871,3 +1878,4 @@ async function staffDeleteParent(parentId, userId) {
 
     await loadParentsPage();
 }
+// staff parents finish

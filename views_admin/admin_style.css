@@ -127,7 +127,6 @@ section.card.shadow-sm .card-body {
     border-color: #1e293b;
     box-shadow: 0 0 0 3px rgba(30,41,59,0.1);
 }
-a
 /* ---------- modals ---------- */
 .modal-content {
     border-radius: 20px;
@@ -239,18 +238,6 @@ a
 /* ---------- empty states ---------- */
 #empty-state .bi {
     opacity: 0.5;
-}
-
-/* ---------- action buttons in tables ---------- */
-.table .btn-outline-danger.border-0:hover,
-.table .btn-outline-secondary.border-0:hover {
-    background: #fee2e2;
-    color: #dc2626 !important;
-}
-
-.table .btn-outline-secondary.border-0:hover {
-    background: #dbeafe;
-    color: #2563eb !important;
 }
 
 /* ---------- responsive tweaks ---------- */

@@ -1,3 +1,4 @@
+// teacher auth start
 // =====================
 // AUTH & SESSION CHECK
 // =====================
@@ -32,6 +33,9 @@ function byTeacher(query, column) {
   if (teacherIds.length === 1) return query.eq(col, teacherIds[0]);
   return query.in(col, teacherIds);
 }
+// teacher auth finish
+
+// teacher page router start
  // PAGE ROUTER
  document.addEventListener("DOMContentLoaded", async () => {
   const page = window.location.pathname.split("/").pop();
@@ -59,6 +63,9 @@ function byTeacher(query, column) {
     initExamSchedule();
   }
 });
+// teacher page router finish
+
+// teacher dashboard start
  // DASHBOARD PAGE
  function initTeacherDashboard() {
   safeGreeting();
@@ -470,7 +477,9 @@ async function loadAtRiskStudents() {
     console.error("At-risk students error:", err);
   }
 }
+// teacher dashboard finish
 
+// teacher my classes start
 // =====================
 // MY CLASSES PAGE
 // =====================
@@ -690,16 +699,15 @@ async function loadStudents() {
   }
 }
 
-// =====================
-// PLACEHOLDERS
-// =====================
-function initTeacherAttendance() {}
-function initGradebook() {}
 
 
+// teacher my classes finish
+
+// teacher attendance start
 // =====================
 // ATTENDANCE PAGE
 // =====================
+
 function initTeacherAttendance() {
   loadAttendanceClasses();
   initAttendanceDateTime();
@@ -939,17 +947,9 @@ function initAttendanceDateTime() {
   dateInput.value = `${yyyy}-${mm}-${dd}`;
 }
 
-function updateAttendanceTime() {
-  const timeDisplay = document.getElementById("attendanceTime");
-  if (!timeDisplay) return;
+// teacher attendance finish
 
-  const now = new Date();
-  const hh = String(now.getHours()).padStart(2, "0");
-  const mm = String(now.getMinutes()).padStart(2, "0");
-
-  timeDisplay.innerText = `${hh}:${mm}`;
-}
-
+// teacher gradebook start
 // =====================
 // GRADEBOOK PAGE
 // =====================
@@ -1286,6 +1286,9 @@ function filterGradebook(e) {
 
 // =====================
 // EXAM SCHEDULE PAGE
+// teacher gradebook finish
+
+// teacher exam schedule start
 // =====================
 let examScheduleFilter = "All";
 let editingExamId = null;
@@ -1604,3 +1607,4 @@ function getExamBadge(status) {
       return "";
   }
 }
+// teacher exam schedule finish

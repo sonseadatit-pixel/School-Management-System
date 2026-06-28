@@ -183,18 +183,6 @@ section.card.shadow-sm .card-body {
     opacity: 0.5;
 }
 
-/* ---------- action buttons in tables ---------- */
-.table .btn-outline-danger.border-0:hover,
-.table .btn-outline-secondary.border-0:hover {
-    background: #fee2e2;
-    color: #dc2626 !important;
-}
-
-.table .btn-outline-secondary.border-0:hover {
-    background: #dbeafe;
-    color: #2563eb !important;
-}
-
 /* ---------- responsive tweaks ---------- */
 @media (max-width: 767.98px) {
     .table-responsive {
