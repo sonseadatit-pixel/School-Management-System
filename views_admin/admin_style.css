@@ -105,9 +105,11 @@ section.card.shadow-sm .card-body {
 .btn-outline-secondary:hover {
     background: #6c757d;
     border-color: #cbd5e1;
-    color: #1e293b;
+    color: #ffffff;
 }
-
+.btn-outline-warning:hover{
+    color: #ffffff;
+}
 .btn-sm {
     border-radius: 8px;
 }
