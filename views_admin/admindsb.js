@@ -13,7 +13,7 @@ const financialState = {
         revenueTrend: null,
     },
 };
-
+// admin dashboard script
 if (!role || role !== "admin") {
     alert("Access Denied!");
     window.location.href = "../login/login.html";
@@ -41,8 +41,6 @@ if (!role || role !== "admin") {
         initializeDashboard();
     }
 }
-
-
 async function initializeDashboard() {
     if (!window.supabaseClient) {
         console.error("Supabase client not found. Make sure ../login/supabase.js is loaded before admindsb.js.");
@@ -175,7 +173,7 @@ async function fetchSystemActivity() {
         bodyEl.innerHTML = '';
     }
 }
-
+// User Management
  async function initializeUserManagement() {
     if (!window.supabaseClient) {
         console.error("Supabase client not found. Make sure ../login/supabase.js is loaded.");
@@ -3585,11 +3583,9 @@ async function unlinkChildFromParent(studentId) {
 
 async function deleteParent(parentId, userId) {
     if (!confirm("Delete this parent and their user account? This cannot be undone.")) return;
-
     await window.supabaseClient.from("student_parents").delete().eq("parent_id", parentId);
     await window.supabaseClient.from("parents").delete().eq("parent_id", parentId);
     await window.supabaseClient.from("users").delete().eq("user_id", userId);
-
     await loadParentsPage();
 }
 
